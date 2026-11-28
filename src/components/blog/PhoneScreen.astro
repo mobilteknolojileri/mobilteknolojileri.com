@@ -1,6 +1,7 @@
 ---
 import InlineText from "@/components/blog/InlineText.astro";
 import {
+  ACCOUNT,
   AD,
   ALERT,
   BACK,
@@ -93,6 +94,10 @@ const messageLines = screen === "message" ? wrap(message, 30, 10) : wrap(message
 const titleLines = wrap(title, 22, 2);
 const titleShift = (titleLines.length - 1) * 20;
 const TRIANGLE = { red: "#f43f5e", orange: "#f97316" };
+
+// account: the e-mail field sits under however many lines the message takes
+const accountLines = wrap(ACCOUNT.message, 30, 6);
+const accountFieldY = 132 + (accountLines.length - 1) * 17 + 30;
 
 // recovery: rows shrink to fit up to 13 of them under the header
 const ROW = items.length > 9 ? 26 : 34;
@@ -612,6 +617,53 @@ const regionColor = region === "CN" ? "#d97706" : "#059669";
             {item}
           </text>
         ))}
+      </g>
+    )}
+
+    {screen === "account" && (
+      <g>
+        <rect x="56" y="84" width="128" height="12" rx="6" fill="#dadce0" />
+        <text x="56" y="132" font-size="11.5" fill="#3c4043">
+          {accountLines.map((line, index) => (
+            <tspan x="56" dy={index === 0 ? 0 : 17}>
+              {line}
+            </tspan>
+          ))}
+        </text>
+        <rect
+          x="52"
+          y={accountFieldY}
+          width="180"
+          height="40"
+          rx="6"
+          fill="#ffffff"
+          stroke="#80868b"
+        />
+        <text
+          x="64"
+          y={accountFieldY + 24}
+          font-size="10.5"
+          fill="#5f6368"
+          set:text={literal(ACCOUNT.field)}
+        />
+        <text
+          x="52"
+          y={accountFieldY + 66}
+          font-size="10"
+          font-weight="600"
+          fill="#1a73e8"
+          set:text={literal(ACCOUNT.forgot)}
+        />
+        <rect x="160" y="468" width="72" height="32" rx="16" fill="#1a73e8" />
+        <text
+          x="196"
+          y="488"
+          text-anchor="middle"
+          font-size="12"
+          font-weight="600"
+          fill="#ffffff"
+          set:text={literal(ACCOUNT.button)}
+        />
       </g>
     )}
 

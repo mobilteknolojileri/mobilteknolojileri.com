@@ -4,7 +4,8 @@ seoTitle: "Telefonu Sıfırladım, Google Hesabı İstiyor: Ne Yapmalı?"
 description: "Telefonu ya da tableti sıfırladıktan sonra kurulum eski Google hesabını istiyorsa karşınızdaki cihaz koruması, yani FRP. Neden çıktığını, nasıl geçildiğini ve neyi denememeniz gerektiğini anlattım."
 seoDescription: "Telefonu sıfırladınız, kurulum eski Google hesabını mı istiyor? Ekranın neden çıktığı, hesabı unuttuysanız ne yapacağınız ve denememeniz gerekenler."
 date: 2026-11-28
-tags: ["android", "frp", "google hesabı", "telefon sıfırlama", "fabrika ayarları", "tablet"]
+tags:
+  ["android", "frp", "google hesabı", "telefon sıfırlama", "fabrika ayarları", "tablet", "samsung"]
 category: "android"
 draft: false
 faq:
@@ -16,6 +17,8 @@ faq:
     answer: "Başka bir cihazdan Google'ın hesap kurtarma sayfasına girin ve adımları izleyin. Parolayı yenileyebilirseniz kurulum ekranında yeni parolayla oturum açarsınız. Hesabı kurtaramıyorsanız ve telefonun size ait olduğunu faturayla gösterebiliyorsanız yazılım tarafında bakabilirim."
   - question: "Tableti sıfırladım, Google hesabı istiyor. Telefondan farkı var mı?"
     answer: "Hayır. Google hesabıyla kullanılan Samsung, Lenovo ya da başka bir markanın Android tableti de aynı korumaya sahiptir. Çözüm de aynıdır: tablete daha önce eklenmiş bir Google hesabıyla oturum açmak."
+  - question: "Samsung telefon sıfırlandı, Samsung hesabını da istiyor. Ne yapmalıyım?"
+    answer: "Samsung cihazlarda Google hesabına ek olarak Samsung hesabının şifresi de istenebilir. Bu da çalınan cihazlar kullanılamasın diye konmuş bir kilittir. Şifreyi biliyorsanız girin, unuttuysanız başka bir cihazdan Samsung hesabını kurtarmayı deneyin. Telefonu ikinci el aldıysanız satıcıdan bu hesabın da bilgisini isteyin."
   - question: "İkinci el aldığım telefon eski sahibinin hesabını istiyor, ne yapabilirim?"
     answer: "Satıcıdan kurulum ekranında kendi hesabıyla oturum açmasını isteyin. Oturum açıldıktan sonra hesabını telefondan kaldırabilir, siz de kendi hesabınızla devam edersiniz. Satıcıya ulaşamıyorsanız ve telefonu faturayla aldıysanız yazılım tarafında bakabileceğim bir durum olabilir."
   - question: "İnternetteki FRP bypass uygulamaları güvenli mi?"
@@ -34,6 +37,10 @@ intent: "troubleshooting"
 Telefonu ya da tableti sıfırladıktan, diğer bir deyişle fabrika ayarlarına döndürdükten sonra kurulum ekranında "Bu cihaz sıfırlandı. Devam etmek için önceden bu cihazda senkronize edilen bir Google Hesabı ile oturum açın" benzeri bir yazı çıkıyorsa telefon, sahibini doğrulamak istiyor. Bazı modellerde başlık "Google Hesabınızı doğrulayın" olarak görünür. Wi-Fi'ye bağlandıktan sonra gelen bu ekranı geçmeden kuruluma devam edemezsiniz.
 
 Ekran kilidini unutup telefonu [kurtarma menüsünden](/blog/recovery-menusu-turkce) sıfırlayanlar bu ekranla sık karşılaşır. İkinci el alınan cihazlarda da görülür, çünkü satıcı telefonu kendi hesabını kaldırmadan sıfırlamıştır.
+
+<PhoneScreen screen="account">
+  Ekrandaki başlık ve yazılar markaya ve Android sürümüne göre biraz değişir, istenen şey aynıdır.
+</PhoneScreen>
 
 ## Telefon neden Google hesabı istiyor
 
@@ -89,9 +96,13 @@ Hangi hesabı kullandığınızı hatırlamıyorsanız bilgisayardaki ya da baş
 
 [Google hesap kurtarma](https://accounts.google.com/signin/recovery) sayfası e-posta adresinizi, telefon numaranızı ya da hatırladığınız eski bir parolayı sorar. Parolayı yenileyebilirseniz kurulum ekranında yeni parolayla oturum açın.
 
+## Samsung'da Samsung hesabı da istenebilir
+
+Samsung telefon ve tabletlerde Google hesabına ek olarak cihazda açık olan Samsung hesabının şifresi de sorulabilir. Bu, Samsung'un kendi hırsızlık korumasıdır ve aynı mantıkla çalışır: hesabın bilgisini veren kişi kuruluma devam eder. Şifreyi unuttuysanız Samsung hesabını başka bir cihazdan kurtarmayı deneyin. İkinci el bir Samsung aldıysanız satıcıdan iki hesabın da bilgisini isteyin.
+
 ## Satmadan önce hesabı kaldırın
 
-Telefonu satacak ya da birine verecekseniz sıfırlamadan önce Ayarlar'daki hesaplar bölümünden Google hesabınızı kaldırın. Google, cihaz korumasının bu şekilde kapandığını söylüyor. Hesabı kaldırılmış bir telefon sıfırlandığında yeni sahibi bu ekranla karşılaşmaz.
+Telefonu satacak ya da birine verecekseniz sıfırlamadan önce Ayarlar'daki hesaplar bölümünden Google hesabınızı kaldırın. Samsung'da Samsung hesabını da kaldırın. Google, cihaz korumasının bu şekilde kapandığını söylüyor. Hesabı kaldırılmış bir telefon sıfırlandığında yeni sahibi bu ekranla karşılaşmaz.
 
 ## Dokunmayın
 
