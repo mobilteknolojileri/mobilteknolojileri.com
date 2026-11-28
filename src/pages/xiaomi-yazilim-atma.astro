@@ -1,0 +1,253 @@
+---
+import ServicePage from "@/layouts/ServicePage.astro";
+import ProseSection from "@/components/ui/ProseSection.astro";
+import Steps from "@/components/ui/Steps.astro";
+import RemoteHelp from "@/components/blog/RemoteHelp.astro";
+import type { FaqItem } from "@/features/faq/data";
+import { generateMetadata } from "@/lib/seo/metadata";
+import { getFAQSchema } from "@/lib/seo/schema";
+
+const metadata = generateMetadata({
+  title: "Xiaomi Yazılım Atma: Açılmayan Telefona Uzaktan Destek",
+  description:
+    "Fastboot, Main Menu ya da logo ekranında kalan Xiaomi, Redmi ve POCO telefonlara uzaktan yazılım atarım. Verinin kalıp kalmayacağını işe başlamadan söylerim.",
+  path: "/xiaomi-yazilim-atma",
+  locale: "tr",
+  keywords: [
+    "xiaomi yazılım atma",
+    "açılmayan xiaomi telefona yazılım atma",
+    "xiaomi yazılım atma fiyatları",
+    "redmi yazılım atma",
+    "xiaomi uzaktan destek",
+    "xiaomi yazılım sorunu",
+  ],
+});
+
+const HIGHLIGHTS = [
+  { label: "Cihazlar", value: "Xiaomi, Redmi ve POCO, HyperOS'a geçmiş olanlar dâhil" },
+  {
+    label: "Kapsam",
+    value: "Telefona uyan orijinal yazılımı seçip bilgisayardan yeniden yüklemek",
+  },
+  {
+    label: "Çalışma şekli",
+    value: "Uzaktan: telefon sizde kalır, Windows bilgisayarınız üzerinden bağlanırım",
+  },
+  { label: "Veri", value: "Siz onaylamadan veri silen bir adım atmam" },
+];
+
+// Grouped by what the reader sees; every item opens its guide
+const PROBLEMS: { label: string; items: { text: string; href: string }[] }[] = [
+  {
+    label: "Açılmayan telefon",
+    items: [
+      {
+        text: "Turuncu FASTBOOT yazısında ya da tavşan ekranında kaldı",
+        href: "/blog/xiaomi-fastboot-ekraninda-kaldi",
+      },
+      {
+        text: "Main Menu (recovery) ekranından çıkmıyor",
+        href: "/blog/xiaomi-main-menu-ekraninda-kaldi",
+      },
+      {
+        text: "Kırmızı yazıyla “NV data is corrupted” diyor",
+        href: "/blog/nv-data-is-corrupted-hatasi",
+      },
+      {
+        text: "HyperOS güncellemesinden sonra logoda kaldı",
+        href: "/blog/hyperos-guncellemesi-sonrasi-telefon-acilmiyor",
+      },
+      {
+        text: "Bilgisayar telefonu Fastboot modunda görmüyor",
+        href: "/blog/bilgisayar-telefonu-fastboot-modunda-gormuyor",
+      },
+    ],
+  },
+  {
+    label: "Yazılım, bölge ve kilit",
+    items: [
+      {
+        text: "“Güncelleme kayıtlarına erişim izniniz yok” diyor (fake ROM)",
+        href: "/blog/fake-rom-nasil-anlasilir",
+      },
+      { text: "Telefon global mi Çin sürümü mü?", href: "/blog/xiaomi-global-mi-cin-mi" },
+      { text: "Çin sürümü telefona global ROM", href: "/blog/cin-surumu-telefona-global-rom" },
+      { text: "Bootloader kilidini açmak", href: "/blog/xiaomi-bootloader-kilidi-acma" },
+      {
+        text: "Kilit açıldı, banka ve WhatsApp açılmıyor",
+        href: "/blog/bootloader-kilidi-acik-telefonda-uygulamalar",
+      },
+    ],
+  },
+];
+
+const STEPS = [
+  {
+    title: "Modeli ve ekranı yazın",
+    body: "Telefonun modelini, ekranın fotoğrafını ve bozulmadan önce ne olduğunu yazın: güncelleme, kilit açma, düşme, ROM yükleme.",
+  },
+  {
+    title: "Doğru yazılım",
+    body: "Telefonun hangi modda cevap verdiğine bakarım, tam modeline ve bölgesine uyan yazılımı seçerim.",
+  },
+  {
+    title: "Yöntem ve veri",
+    body: "Hangi yükleme modunu kullanacağımı ve verilerin kalıp kalmayacağını işe başlamadan söylerim.",
+  },
+  {
+    title: "Yükleme",
+    body: "Telefon bilgisayarınıza takılıyken o bilgisayara bağlanır, yazılımı doğru sırayla yazarım.",
+  },
+];
+
+const FAQS: FaqItem[] = [
+  {
+    question: "Xiaomi yazılım atma ne kadar tutar?",
+    answer:
+      "Sabit bir fiyat listem yok, çünkü aynı belirtinin arkasından beş dakikalık da yarım günlük de bir iş çıkabilir. Ücret telefonun modeline ve sorunun ne olduğuna göre değişir. Sorun anlaşılınca fiyatı söylerim, siz onaylamadan işe başlamam. Kapsam büyürse yeniden konuşuruz, sonradan habersiz ücret eklenmez.",
+  },
+  {
+    question: "Açılmayan Xiaomi telefona yazılım atılır mı?",
+    answer:
+      "Çoğu zaman evet. Yazılım bilgisayardan yazıldığı için telefonun sisteme açılması gerekmez. Logoda kalan, Fastboot ya da Main Menu ekranında bekleyen telefonların çoğunda sorun yazılımdadır. Ekranı hiç yanmayan, titreşmeyen telefonda ise sorun genellikle donanımdadır.",
+  },
+  {
+    question: "Yazılım atınca fotoğraflarım silinir mi?",
+    answer:
+      "Yönteme bağlı. Xiaomi'de yazılım yüklenirken seçilen mod verilerin kalıp kalmayacağını belirler. Veriyi koruyan mod, sistemi ciddi hasar görmüş bir telefonu açmayabilir. Hangi yöntemi kullanacağımı işe başlamadan söylerim, siz onaylamadan veri silen bir seçenek kullanmam.",
+  },
+  {
+    question: "Yetkili servise mi götürmeliyim?",
+    answer:
+      "Telefon garantideyse önce yetkili servisin koşullarına bakın, garanti koşullarını üretici belirler. Çin sürümü telefonları Türkiye distribütörünün garantisi kapsamaz, bu telefonlarla yetkili servise gidemezsiniz. Bootloader kilidi açılmış ya da ROM yüklenmiş telefonlar da çoğu yerin geri çevirdiği cihazlardır. Ben bunlara da bakarım.",
+  },
+  {
+    question: "Çin sürümü telefona global yazılım atar mısınız?",
+    answer:
+      "Bootloader kilidi açılabiliyorsa ve o model için global ROM varsa evet. Kilidi açılamayan Çin sürümünde global yazılıma geçmek mümkün olmayabilir, üreticinin yazılım çıkarmadığı modelde de resmî global yazılım yoktur. Telefona bakınca hangisi olduğunu söylerim.",
+  },
+  {
+    question: "Telefonu göndermem gerekiyor mu?",
+    answer:
+      "Hayır. Telefon sizde kalır. Telefonun USB kabloyla takılı olduğu bir Windows bilgisayar ve internet bağlantısı yeter. Bağlantının nasıl kurulacağını ilk yanıtta söylerim.",
+  },
+];
+---
+
+<ServicePage
+  metadata={metadata}
+  extraSchemas={[getFAQSchema(FAQS)]}
+  eyebrow="Xiaomi, Redmi ve POCO"
+  title="Uzaktan Xiaomi Yazılım Atma ve Onarım: Açılmayan Redmi ve POCO Telefonlar"
+  lead="Telefonunuzun yazılımını uzaktan onarırım. Fastboot, Main Menu ya da logo ekranında kalan, güncellemeden sonra açılmayan ya da sahte ROM'la gelen Xiaomi, Redmi ve POCO telefonlara uyan yazılımı seçip bilgisayardan yeniden yüklerim."
+  cta={{ label: "Sorununuzu anlatın", href: "/#contact", topic: "support" }}
+  secondaryCta={{ label: "Sorunlar", href: "#sorunlar" }}
+  highlights={HIGHLIGHTS}
+  faqs={FAQS}
+  closingTitle="Nereden başlamalı"
+  closingBody="İletişim formunda “Android destek”i seçin, telefonun modelini ve hangi ekranda kaldığını yazın. Ekranın fotoğrafını da ekleyin, altta kırmızı bir uyarı varsa okunacak şekilde çekin."
+>
+  <ProseSection id="sorunlar" title="Hangi Xiaomi sorunlarına bakıyorum" tinted>
+    <p>
+      Xiaomi telefonun açılmaması çoğu zaman donanım arızası değildir. Güncelleme yarıda kalmış,
+      telefona uymayan bir yazılım yüklenmiş ya da sistem başlayamıyordur. Yapılacak iş, telefonun
+      tam modeline ve bölgesine uyan yazılımı bulup doğru sırayla yeniden yazmaktır. Günlük dilde
+      buna yazılım atmak deniyor.
+    </p>
+    <p>
+      Zor olan doğru yazılımı bulmak. Aynı adla satılan bir Redmi Note'un dört ayrı sürümü olabilir
+      ve yazılımları birbirinin yerine geçmez. Kutunun üstündeki ad yetmez, telefonun kendi kodu
+      gerekir.
+    </p>
+    <p>
+      Sorunları telefonda gördüğünüz şeye göre sıraladım. Her birine dokunursanız onu anlatan yazı
+      açılır.
+    </p>
+
+    <div class="not-prose my-10 grid gap-4 sm:grid-cols-2">
+      {PROBLEMS.map((group) => (
+        <div class="card p-6" data-reveal>
+          <h3 class="eyebrow mb-4">{group.label}</h3>
+          <ul class="space-y-3">
+            {group.items.map((item) => (
+              <li class="text-body flex gap-3 leading-snug">
+                <span
+                  class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-primary-600 dark:bg-primary-300"
+                  aria-hidden="true"
+                />
+                <a href={item.href} class="link underline">
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </ProseSection>
+
+  <section class="section">
+    <div class="section-container section-padding">
+      <RemoteHelp class="" />
+    </div>
+  </section>
+
+  <ProseSection title="Yazılım atmadan önce: verileriniz" tinted>
+    <p>
+      Yazılım atmak her zaman verileri silmez. Xiaomi'de yazılım yüklenirken üç mod var: Biri her
+      şeyi siler, biri kullanıcı verisini korur, biri her şeyi silip bootloader'ı yeniden kilitler.
+      Hangisini kullanacağımı işe başlamadan söylerim.
+    </p>
+    <p>
+      Öte yandan sistemi ciddi hasar görmüş bir telefonu veriyi koruyan mod açmayabilir. Yazılım
+      bölgeyle uyuşmadığında da telefonu kurtarmanın tek yolu bazen veriyi silmektir. O noktada
+      dururum ve sizinle konuşurum. Siz onaylamadan veri silen bir adım atmam.
+    </p>
+    <p>
+      Telefon açılıyorsa yazılım atmak genellikle ilk adım değildir. Önce yedek alınır, sonra format
+      denenir. İkisinin farkını{" "}
+      <a href="/blog/telefona-yazilim-atma">telefona yazılım atma yazısında</a> anlattım.
+    </p>
+  </ProseSection>
+
+  <ProseSection title="Yanlış yazılımın bedeli">
+    <p>
+      Telefona uymayan yazılım telefonu açılmaz hâle getirebilir, ağ ya da kamera gibi bölümleri
+      bozabilir. Xiaomi'de bazı modeller eski bir sürümün yüklenmesini de engeller (anti-rollback).
+    </p>
+    <p>
+      En ağır hata, bootloader kilidini telefona uymayan bir yazılımın üstünde kapatmaktır. Kilit
+      açıkken sistem bölge kontrolü yapmaz, kilitlenince yapar. Sonuç, kendi başınıza
+      kurtaramayacağınız bir telefon olabilir.
+    </p>
+    <p>
+      İnternetteki rehberlerin çoğu tek bir model için doğrudur, hemen yanındaki model için değil.
+      Bu yüzden işe telefonun model numarasına ve sürüm koduna bakarak başlarım. Telefon açılıyorsa
+      sürüm kodu Telefon hakkında ekranındadır.{" "}
+      <a href="/blog/xiaomi-global-mi-cin-mi">Global mi Çin mi yazısındaki çözücü</a> bu kodun ne
+      dediğini gösterir.
+    </p>
+    <p>
+      Xiaomi'nin kilit açma başvurusunu, günlük kota sıfırlandığı anda gönderen{" "}
+      <a href="/portfolio/xiaomi-bootloader-unlocker">açık kaynak aracı</a> da ben yazdım.
+    </p>
+  </ProseSection>
+
+  <Steps
+    title="Nasıl ilerliyor"
+    lead="İş uzaktan yürür. Telefonu Windows bilgisayarınıza USB kabloyla takarsınız, ben internet üzerinden o bilgisayara bağlanırım."
+    steps={STEPS}
+  />
+
+  <ProseSection title="Yapmadığım işler" tinted>
+    <p>
+      Donanım tamiri yapmıyorum. Ses tuşu fiziksel olarak bozuksa ya da ekran hiç yanmıyorsa bu
+      yazılım işi değildir, onu baştan söylerim. Sahibi belli olmayan cihazda hesap kilidi açmam.
+    </p>
+    <p>
+      Vaat edemediğim şeyler de var. Bootloader kilidi açılamayan Çin sürümünde global yazılıma
+      geçmek mümkün olmayabilir. Üreticinin yazılım çıkarmadığı modelde de resmî global yazılım
+      yoktur. Telefona bakınca söylerim.
+    </p>
+  </ProseSection>
+</ServicePage>

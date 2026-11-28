@@ -44,6 +44,11 @@ export const BLOG_SERVICE_BY_CATEGORY: Partial<
   mobile: { label: "Mobil uygulama geliştirme", href: "/mobil-uygulama-gelistirme" },
 };
 
+// A brand page beats the general one for readers who already named their phone
+export const BLOG_SERVICE_BY_BRAND: Record<string, { label: string; href: string }> = {
+  Xiaomi: { label: "Xiaomi yazılım atma ve onarım", href: "/xiaomi-yazilim-atma" },
+};
+
 export const CONTENT_INTENTS = ["how-to", "troubleshooting", "comparison", "guide"] as const;
 
 const BRAND_ALIASES: Record<string, string> = {
