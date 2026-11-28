@@ -1,0 +1,114 @@
+---
+title: "Telefonu Sıfırladım, Google Hesabı İstiyor (FRP): Ne Yapmalı?"
+seoTitle: "Telefonu Sıfırladım, Google Hesabı İstiyor: Ne Yapmalı?"
+description: "Telefonu ya da tableti sıfırladıktan sonra kurulum eski Google hesabını istiyorsa karşınızdaki cihaz koruması, yani FRP. Neden çıktığını, nasıl geçildiğini ve neyi denememeniz gerektiğini anlattım."
+seoDescription: "Telefonu sıfırladınız, kurulum eski Google hesabını mı istiyor? Ekranın neden çıktığı, hesabı unuttuysanız ne yapacağınız ve denememeniz gerekenler."
+date: 2026-11-28
+tags: ["android", "frp", "google hesabı", "telefon sıfırlama", "fabrika ayarları", "tablet"]
+category: "android"
+draft: false
+faq:
+  - question: "Telefon formatlandıktan sonra neden Gmail hesabı istiyor?"
+    answer: "Android'in cihaz koruması (FRP) yüzünden. Telefonda bir Google hesabı varken cihaz sıfırlanırsa kurulum, o cihaza daha önce eklenmiş bir hesabın doğrulanmasını ister. Amaç, çalınan bir telefonun sıfırlanıp başkası tarafından kullanılmasını engellemek."
+  - question: "Telefonu sıfırlayınca Google hesabı silinir mi?"
+    answer: "Hayır. Sıfırlama telefondaki verileri siler, Google hesabınız ise Google'da durur. Hesaba yedeklediğiniz rehber, fotoğraf ve e-postalar da hesapta kalır. Aynı hesapla oturum açtığınızda telefon bu hesabı yeniden kullanmaya başlar."
+  - question: "Google hesabımın şifresini unuttum, sıfırlanan telefon nasıl açılır?"
+    answer: "Başka bir cihazdan Google'ın hesap kurtarma sayfasına girin ve adımları izleyin. Parolayı yenileyebilirseniz kurulum ekranında yeni parolayla oturum açarsınız. Hesabı kurtaramıyorsanız ve telefonun size ait olduğunu faturayla gösterebiliyorsanız yazılım tarafında bakabilirim."
+  - question: "Tableti sıfırladım, Google hesabı istiyor. Telefondan farkı var mı?"
+    answer: "Hayır. Google hesabıyla kullanılan Samsung, Lenovo ya da başka bir markanın Android tableti de aynı korumaya sahiptir. Çözüm de aynıdır: tablete daha önce eklenmiş bir Google hesabıyla oturum açmak."
+  - question: "İkinci el aldığım telefon eski sahibinin hesabını istiyor, ne yapabilirim?"
+    answer: "Satıcıdan kurulum ekranında kendi hesabıyla oturum açmasını isteyin. Oturum açıldıktan sonra hesabını telefondan kaldırabilir, siz de kendi hesabınızla devam edersiniz. Satıcıya ulaşamıyorsanız ve telefonu faturayla aldıysanız yazılım tarafında bakabileceğim bir durum olabilir."
+  - question: "İnternetteki FRP bypass uygulamaları güvenli mi?"
+    answer: "Hayır, önermiyorum. Kaynağı belirsiz bu dosyalar sık sık zararlı yazılım taşır, çoğu güncel Android sürümlerinde çalışmaz ve yanlış bir adımda telefon bir daha açılmayabilir. Bu yöntemleri anlatan videoların birçoğu da eski sürümler için çekilmiştir."
+  - question: "Çalıntı bir telefonun FRP kilidini açıyor musunuz?"
+    answer: "Hayır. Bu kilit zaten hırsızlığa karşı konmuştur. Telefonun size ait olduğunu gösteren bir fatura ya da satın alma kaydı isterim. Sahipliğini belgeyle gösteremediğiniz bir cihaza bakmıyorum."
+intent: "troubleshooting"
+---
+
+<Summary
+  what="Telefon, cihaz korumasını (FRP) devreye soktu. Kuruluma devam etmek için cihaza daha önce eklenmiş bir Google hesabıyla oturum açmanız gerekiyor. Bu bir arıza değil, çalınan telefonlar kullanılamasın diye konmuş bir kilit."
+  avoid="İnternetteki “FRP bypass” uygulamalarını kurmak, videolardaki adımları denemek ve telefonu tekrar tekrar sıfırlamak. Kilit kalkmaz, üstelik telefon zararlı yazılıma açık hâle gelebilir."
+  safe="Telefonda kullandığınız Gmail adresini bulun. Parolasını hatırlamıyorsanız başka bir cihazdan hesap kurtarmayı deneyin."
+/>
+
+Telefonu ya da tableti sıfırladıktan, diğer bir deyişle fabrika ayarlarına döndürdükten sonra kurulum ekranında "Bu cihaz sıfırlandı. Devam etmek için önceden bu cihazda senkronize edilen bir Google Hesabı ile oturum açın" benzeri bir yazı çıkıyorsa telefon, sahibini doğrulamak istiyor. Bazı modellerde başlık "Google Hesabınızı doğrulayın" olarak görünür. Wi-Fi'ye bağlandıktan sonra gelen bu ekranı geçmeden kuruluma devam edemezsiniz.
+
+Ekran kilidini unutup telefonu [kurtarma menüsünden](/blog/recovery-menusu-turkce) sıfırlayanlar bu ekranla sık karşılaşır. İkinci el alınan cihazlarda da görülür, çünkü satıcı telefonu kendi hesabını kaldırmadan sıfırlamıştır.
+
+## Telefon neden Google hesabı istiyor
+
+Google bu özelliğe cihaz koruması diyor, teknik servislerde ise FRP (Factory Reset Protection) adıyla bilinir. Android 5.1'den bu yana telefonda bir Google hesabı varken cihaz sıfırlanırsa kurulum, o cihaza daha önce eklenmiş ve senkronize edilmiş bir Google hesabını sorar. Böylece çalınan bir telefon sıfırlansa bile sahibinin hesabı olmadan kullanılamaz.
+
+Google'ın yardım sayfasına göre kurulum sırasında bu hesap bilgisini veremezseniz sıfırlamadan sonra cihazı hiç kullanamazsınız. Kilit telefondaki verilere değil hesaba bağlı olduğundan telefonu yeniden sıfırlamak da işe yaramaz, aynı ekran geri gelir.
+
+<Cards
+  columns={1}
+  items={[
+    {
+      icon: "key",
+      tone: "violet",
+      title: "Telefon sizin, hesabı hatırlamıyorsunuz",
+      text: "Hangi Gmail adresini kullandığınızı ya da parolasını hatırlamıyorsunuz. Hesap sizin olduğu için çözüm de büyük ihtimalle hesap kurtarmadan geçer.",
+    },
+    {
+      icon: "package",
+      tone: "sky",
+      title: "İkinci el aldınız",
+      text: "Satıcı, telefonu sıfırlamadan önce kendi Google hesabını kaldırmamış. Kurulum onun hesabını istiyor.",
+    },
+    {
+      icon: "ban",
+      tone: "rose",
+      title: "Telefonun geçmişi belirsiz",
+      text: "Telefonu nereden geldiği belli olmayan bir yerden aldıysanız, kilidin çalıntı bir cihazdan kalmış olma ihtimalini de hesaba katın.",
+    },
+  ]}
+/>
+
+## Önce hesabı bulun
+
+Kilidi açmanın tasarlanmış yolu, cihaza daha önce eklenmiş bir Google hesabıyla oturum açmaktır. Bu hesabın en son kullanılan hesap olması gerekmez, telefonda bir dönem açık olan herhangi bir Google hesabı da kabul edilir. Doğru hesapla oturum açtığınızda ekran geçer ve telefona başka bir müdahale gerekmez.
+
+Hangi hesabı kullandığınızı hatırlamıyorsanız bilgisayardaki ya da başka bir telefondaki Gmail hesaplarınıza bakın. Google hesabınızın Güvenlik bölümündeki cihaz listesinde sıfırladığınız telefon görünüyorsa aradığınız hesap odur.
+
+<Flow
+  question="Telefona daha önce eklenmiş bir Google hesabının e-postasını ve parolasını biliyor musunuz?"
+  branches={[
+    {
+      label: "Evet",
+      text: "Wi-Fi'ye bağlanın ve o hesapla oturum açın. Kurulum normal şekilde tamamlanır, başka bir şeye gerek kalmaz.",
+      tone: "safe",
+    },
+    {
+      label: "Hayır",
+      text: "Hesap sizinse başka bir cihazdan hesap kurtarmayı deneyin. İkinci el aldıysanız satıcıdan kurulum ekranında kendi hesabıyla oturum açmasını isteyin.",
+      tone: "warn",
+    },
+  ]}
+/>
+
+[Google hesap kurtarma](https://accounts.google.com/signin/recovery) sayfası e-posta adresinizi, telefon numaranızı ya da hatırladığınız eski bir parolayı sorar. Parolayı yenileyebilirseniz kurulum ekranında yeni parolayla oturum açın.
+
+## Satmadan önce hesabı kaldırın
+
+Telefonu satacak ya da birine verecekseniz sıfırlamadan önce Ayarlar'daki hesaplar bölümünden Google hesabınızı kaldırın. Google, cihaz korumasının bu şekilde kapandığını söylüyor. Hesabı kaldırılmış bir telefon sıfırlandığında yeni sahibi bu ekranla karşılaşmaz.
+
+## Dokunmayın
+
+- Kaynağı belirsiz sitelerden "FRP bypass" APK dosyaları indirmeyin. Bu dosyalar sık sık zararlı yazılım taşır ve telefonu kurduğunuz anda verilerinize erişebilir.
+- Videolardaki adımları ezbere uygulamayın. Çoğu eski Android sürümleri için çekilmiştir, güncel telefonlarda çalışmaz, yanlış bir işlemde telefon bir daha açılmayabilir.
+- Telefonu tekrar tekrar sıfırlamayın. Kilit hesaba bağlı olduğu için her seferinde aynı ekran geri gelir.
+
+## Telefonun size ait olması
+
+Cihaz koruması baştan hırsızlığa karşı tasarlanmıştır. Bu yüzden kilidi açılacak telefonun gerçekten size ait olması gerekir. Satış faturası, fiş ya da satın alma kaydı bu sahipliği gösterir.
+
+Ben bir telefona bakmadan önce size ait olduğunu belgeyle görmek isterim ve faturayı ilgili resmî kayıttan doğrularım. Sahipliğini gösteremediğiniz bir cihaza bakmıyorum, çünkü bu kilit, o cihazın başkasına ait olma ihtimaline karşı konmuştur.
+
+## Kalan iş
+
+Hesap bilgisine ulaşabiliyorsanız kimseye ihtiyacınız yok. Hesabı kurtaramıyorsanız ya da satıcıya ulaşamıyorsanız ve telefonun size ait olduğunu faturayla gösterebiliyorsanız, yazılım tarafında bakabileceğim bir durum olabilir.
+
+Ne bulacağımı önceden söyleyemem, sonuç markaya, modele ve Android sürümüne göre değişir. Bana yazarken telefonun marka ve modelini, kurulum ekranının fotoğrafını ve faturayı gönderin.
+
+Hangi işlere baktığımı [Android destek sayfasında](/android-destek) yazdım.
