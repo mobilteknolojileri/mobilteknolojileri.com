@@ -9,7 +9,8 @@ export type Screen =
   | "alert"
   | "integrity"
   | "recovery"
-  | "message";
+  | "message"
+  | "account";
 export type Level = "basic" | "device" | "strong";
 export type Tone = "safe" | "danger" | "warn" | "info" | "key";
 /** message: the warning triangle's colour, as the boot state names it */
@@ -78,6 +79,16 @@ const COLOR_WORDS: Record<MessageColor, string> = { red: "kırmızı", orange: "
 
 export const INTEGRITY = { title: "Play Integrity", button: "CHECK" };
 
+/** Setup asking for a Google account after a reset (FRP). The heading differs by maker, so it
+ * is drawn as a bar; the field, link and button use Google's Turkish sign-in wording. */
+export const ACCOUNT = {
+  message:
+    "Bu cihaz sıfırlandı. Devam etmek için önceden bu cihazda senkronize edilen bir Google Hesabı ile oturum açın.",
+  field: "E-posta adresi veya telefon",
+  forgot: "E-posta adresinizi mi unuttunuz?",
+  button: "Sonraki",
+};
+
 /** "A, B ve C" */
 const joinTr = (words: string[]) =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ve ${words.at(-1)}`;
@@ -109,6 +120,8 @@ export function screenLabels({
     integrity: `Play Integrity kontrol ekranı çizimi: ${pass.length ? `geçen düzeyler ${pass.join(", ")}` : "basic, device ve strong düzeylerinin üçü de geçmiyor"}.`,
     recovery: `Kurtarma ekranı çizimi: ${title} başlığı altında ${joinTr(items)} satırları, ilk satır seçili.${danger.length ? ` ${joinTr(danger)} kırmızıyla işaretli.` : ""}`,
     message: `Siyah ekranda uyarı çizimi: ${COLOR_WORDS[color]} bir üçgenin altında ${quoted(title)} yazıyor${message ? `, altında ${quoted(message)}` : ""}${items.length ? `, en altta ${joinTr(items.map(quoted))}` : ""}.`,
+    account:
+      "Sıfırlama sonrası kurulum ekranı çizimi: Google hesabı soran mesajın altında e-posta alanı ve Sonraki düğmesi.",
   };
 }
 
@@ -157,5 +170,15 @@ export function defaultNotes({ certified, region, pass }: ScreenText): Record<Sc
     ],
     recovery: [],
     message: [],
+    account: [
+      {
+        tone: "info",
+        text: "Telefona daha önce eklenmiş herhangi bir Google hesabı kabul edilir, en son kullanılan olması gerekmez.",
+      },
+      {
+        tone: "warn",
+        text: "Samsung'da Google hesabına ek olarak Samsung hesabının şifresi de istenebilir.",
+      },
+    ],
   };
 }

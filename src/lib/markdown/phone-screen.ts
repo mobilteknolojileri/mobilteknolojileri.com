@@ -1,4 +1,5 @@
 import {
+  ACCOUNT,
   AD,
   ALERT,
   DEFAULT_REGION,
@@ -59,6 +60,7 @@ function drawnText({
     integrity: [INTEGRITY.title, ...LEVELS.map(verdict), INTEGRITY.button],
     recovery: [title, ...items],
     message: [title, message, ...items],
+    account: [ACCOUNT.message, ACCOUNT.field, ACCOUNT.forgot, ACCOUNT.button],
   };
 }
 
