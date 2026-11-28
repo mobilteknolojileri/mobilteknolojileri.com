@@ -1,7 +1,7 @@
 /**
  * Reviews from https://bionluk.com/goldsword, newest first.
  * Copied word for word, typos included, so anyone can find the same text on the profile.
- * Last compared with the profile on 23 September 2026.
+ * Last compared with the profile on 28 November 2026.
  */
 export interface Testimonial {
   /** Bionluk username */
@@ -14,6 +14,12 @@ export interface Testimonial {
 }
 
 export const TESTIMONIALS: readonly Testimonial[] = [
+  {
+    user: "enes4181",
+    profile: "https://bionluk.com/enes4181",
+    rating: 5,
+    text: "Samsung Galaxy Tab A9 SM-X110 tabletin aşırı donmadan dolayı reset sonrası açılmama sorununu kısa sürede halletti. Güvenilir ve çözüm odaklı olduğu için kendisine çok teşekkür ederim. Tablet, telefonlarında yazılımsal sorunlar yaşayanların arkadaşa danışmasını tavsiye ederim.",
+  },
   {
     user: "celaldemir2376",
     profile: "https://bionluk.com/celaldemir2376",

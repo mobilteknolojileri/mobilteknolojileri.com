@@ -1,3 +1,5 @@
+import { TESTIMONIAL_COUNT } from "@/lib/testimonials";
+
 export interface CVContact {
   email: string;
   location: string;
@@ -93,8 +95,7 @@ export const CV: CVData = {
     },
     {
       title: "30+ teslim edilmiş proje",
-      detail:
-        "Mobil, web, oyun ve otomasyon projeleri. Bionluk'ta 23 değerlendirme, hepsi beş yıldız; müşteri uygulamalarında 23K+ indirme.",
+      detail: `Mobil, web, oyun ve otomasyon projeleri. Bionluk'ta ${TESTIMONIAL_COUNT} değerlendirme, hepsi beş yıldız; müşteri uygulamalarında 23K+ indirme.`,
     },
     {
       title: "Yayımlanmış bildiri",
