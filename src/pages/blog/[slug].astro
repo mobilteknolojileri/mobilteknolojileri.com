@@ -12,7 +12,12 @@ import {
   getRelatedPosts,
 } from "@/lib/blog";
 import { SITE_CONFIG } from "@/config/site";
-import { BLOG_CTA, BLOG_SERVICE_BY_CATEGORY, COPY_TOKENS } from "@/config/seo";
+import {
+  BLOG_CTA,
+  BLOG_SERVICE_BY_BRAND,
+  BLOG_SERVICE_BY_CATEGORY,
+  COPY_TOKENS,
+} from "@/config/seo";
 import { Image } from "astro:assets";
 import { ARTICLE_PROSE } from "@/lib/prose";
 import Cards from "@/components/blog/Cards.astro";
@@ -46,7 +51,9 @@ const toc = buildToc(headings);
 const faq = entry.data.faq ?? [];
 
 const cta = entry.data.category === "android" ? BLOG_CTA.android : BLOG_CTA.default;
-const service = BLOG_SERVICE_BY_CATEGORY[entry.data.category];
+const service =
+  (entry.data.deviceBrand && BLOG_SERVICE_BY_BRAND[entry.data.deviceBrand]) ||
+  BLOG_SERVICE_BY_CATEGORY[entry.data.category];
 // The form opens with the post's title, so the reader starts from their problem
 const contactSubject = `"${entry.data.title}" yazısı`;
 
