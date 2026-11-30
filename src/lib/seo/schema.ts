@@ -97,6 +97,10 @@ export function getPersonSchema(locale: string = SITE_CONFIG.locale) {
       "Next.js",
       "Full Stack Development",
       "Mobile App Development",
+      "Android Software Repair",
+      "Android Firmware Flashing",
+      "Android Bootloader and Recovery",
+      "Xiaomi HyperOS",
       "Cybersecurity & Encryption",
       "AI/ML Integration",
       "Unity Game Development",
@@ -207,6 +211,30 @@ export function getLocalBusinessSchema() {
         },
       })),
     },
+  };
+}
+
+// A service page's own offer, provided by the business node every page carries
+export function getServiceSchema(service: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}) {
+  const baseUrl = getBaseUrl();
+  const url = joinUrl(baseUrl, service.path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.serviceType,
+    description: service.description,
+    url,
+    provider: { "@id": ids(baseUrl).organization },
+    // Done remotely, so the whole country rather than the city
+    areaServed: { "@type": "Country", name: "Türkiye" },
   };
 }
 
