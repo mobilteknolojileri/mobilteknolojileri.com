@@ -5,12 +5,14 @@ import Steps from "@/components/ui/Steps.astro";
 import RemoteHelp from "@/components/blog/RemoteHelp.astro";
 import type { FaqItem } from "@/features/faq/data";
 import { generateMetadata } from "@/lib/seo/metadata";
-import { getFAQSchema } from "@/lib/seo/schema";
+import { getFAQSchema, getServiceSchema } from "@/lib/seo/schema";
+
+const DESCRIPTION =
+  "Fastboot, Main Menu ya da logo ekranında kalan Xiaomi, Redmi ve POCO telefonlara uzaktan yazılım atarım. Verinin kalıp kalmayacağını işe başlamadan söylerim.";
 
 const metadata = generateMetadata({
   title: "Xiaomi Yazılım Atma: Açılmayan Telefona Uzaktan Destek",
-  description:
-    "Fastboot, Main Menu ya da logo ekranında kalan Xiaomi, Redmi ve POCO telefonlara uzaktan yazılım atarım. Verinin kalıp kalmayacağını işe başlamadan söylerim.",
+  description: DESCRIPTION,
   path: "/xiaomi-yazilim-atma",
   locale: "tr",
   keywords: [
@@ -136,7 +138,15 @@ const FAQS: FaqItem[] = [
 
 <ServicePage
   metadata={metadata}
-  extraSchemas={[getFAQSchema(FAQS)]}
+  extraSchemas={[
+    getServiceSchema({
+      name: "Xiaomi, Redmi ve POCO yazılım atma",
+      serviceType: "Android telefon yazılım yükleme",
+      description: DESCRIPTION,
+      path: "/xiaomi-yazilim-atma",
+    }),
+    getFAQSchema(FAQS),
+  ]}
   eyebrow="Xiaomi, Redmi ve POCO"
   title="Uzaktan Xiaomi Yazılım Atma ve Onarım: Açılmayan Redmi ve POCO Telefonlar"
   lead="Telefonunuzun yazılımını uzaktan onarırım. Fastboot, Main Menu ya da logo ekranında kalan, güncellemeden sonra açılmayan ya da sahte ROM'la gelen Xiaomi, Redmi ve POCO telefonlara uyan yazılımı seçip bilgisayardan yeniden yüklerim."

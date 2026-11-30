@@ -8,12 +8,14 @@ import type { FaqItem } from "@/features/faq/data";
 import { COPY_TOKENS } from "@/config/seo";
 import { formatDate } from "@/lib/blog";
 import { generateMetadata } from "@/lib/seo/metadata";
-import { getFAQSchema } from "@/lib/seo/schema";
+import { getFAQSchema, getServiceSchema } from "@/lib/seo/schema";
+
+const DESCRIPTION =
+  "Açılmayan, güncellemeden sonra bozulan, root ya da ROM sonrası sorun çıkaran Android telefonların yazılımını uzaktan onarırım. Telefon sizde kalır.";
 
 const metadata = generateMetadata({
   title: "Uzaktan Android Yazılım Desteği: Açılmayan Telefonlar",
-  description:
-    "Açılmayan, güncellemeden sonra bozulan, root ya da ROM sonrası sorun çıkaran Android telefonların yazılımını uzaktan onarırım. Telefon sizde kalır.",
+  description: DESCRIPTION,
   path: "/android-destek",
   locale: "tr",
   keywords: [
@@ -173,7 +175,15 @@ const guides = (
 
 <ServicePage
   metadata={metadata}
-  extraSchemas={[getFAQSchema(FAQS)]}
+  extraSchemas={[
+    getServiceSchema({
+      name: "Uzaktan Android yazılım desteği",
+      serviceType: "Android telefon yazılım onarımı",
+      description: DESCRIPTION,
+      path: "/android-destek",
+    }),
+    getFAQSchema(FAQS),
+  ]}
   eyebrow="Uzaktan Android yazılım desteği"
   title="Uzaktan Android Yazılım Desteği: Açılmayan Telefon, Güncelleme ve ROM Sorunları"
   lead="Telefonunuzun yazılımını uzaktan onarırım. Logoda kalan, güncellemeden sonra açılmayan, root'lanınca ya da custom ROM yüklenince bozulan Android telefonların yazılım tarafına bakarım. Bootloader kilidi açma ve ROM kurulumu da yaparım."
