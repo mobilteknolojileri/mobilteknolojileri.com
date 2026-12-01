@@ -21,11 +21,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint & Format
+      - name: Type Check, Lint & Format
         run: npm run check
-
-      - name: Type Check
-        run: npx astro check
 
       - name: Build
         run: npm run build
