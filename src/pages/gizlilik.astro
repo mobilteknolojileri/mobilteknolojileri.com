@@ -1,0 +1,141 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/config/site";
+import { ARTICLE_PROSE } from "@/lib/prose";
+import { generateMetadata } from "@/lib/seo/metadata";
+import { getBreadcrumbSchema } from "@/lib/seo/schema";
+
+// Keep in step with src/scripts/analytics.ts and worker/index.ts: this page lists what they record
+const UPDATED = "5 Aralık 2026";
+const EMAIL = SITE_CONFIG.links.email;
+
+const metadata = generateMetadata({
+  title: "Gizlilik ve kişisel veriler",
+  description:
+    "Bu sitede hangi bilgilerin işlendiğini anlatan KVKK aydınlatma metni: iletişim formu, çerezsiz site ölçümü, hizmet sağlayıcılar ve haklarınız.",
+  path: "/gizlilik",
+});
+
+const baseUrl = import.meta.env.PUBLIC_SITE_URL || SITE_CONFIG.url;
+const extraSchemas = [
+  getBreadcrumbSchema([
+    { name: "Ana sayfa", url: baseUrl },
+    { name: "Gizlilik", url: `${baseUrl}/gizlilik` },
+  ]),
+];
+---
+
+<BaseLayout {...metadata} extraSchemas={extraSchemas}>
+  <section class="section-container section-padding pt-28 pb-20 sm:pt-36">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow mb-4">Gizlilik</p>
+      <h1 class="page-title">Gizlilik ve kişisel veriler</h1>
+      <p class="section-lead">
+        Bu sayfa, siteyi ziyaret ettiğinizde ve bana yazdığınızda hangi bilgilerin işlendiğini
+        anlatır. 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) istediği aydınlatma
+        metnidir.
+      </p>
+      <p class="text-muted mt-4 text-sm">Son güncelleme: {UPDATED}</p>
+
+      <div class:list={["mt-12", ARTICLE_PROSE]}>
+        <h2>Veri sorumlusu</h2>
+        <p>
+          Mobil Teknolojileri (Mehmet). Bu sayfadaki her konu için
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a> adresine yazabilirsiniz.
+        </p>
+
+        <h2>İletişim formu ve e-posta</h2>
+        <p>
+          Formu gönderdiğinizde adınız, e-posta adresiniz, seçtiğiniz konu, Android destek için
+          yazdıysanız telefon modeliniz ve mesajınız EmailJS hizmeti üzerinden e-posta olarak bana
+          ulaşır. Form gönderilemezse kendi e-posta uygulamanız açılır ve mesaj oradan gider. Bana
+          doğrudan e-posta yazdığınızda da mesajınız aynı Gmail kutusuna düşer.
+        </p>
+        <p>
+          Bu bilgileri sadece size yanıt vermek ve istediğiniz işi konuşmak için kullanırım. Bülten
+          ya da reklam göndermem, bilgilerinizi kimseye satmam ve paylaşmam. Bilgiler, siz formu
+          doldurduğunuzda ya da e-posta gönderdiğinizde elektronik ortamda toplanır. Hukuki sebebi,
+          aramızda bir sözleşme kurulması ya da yürütülmesi için gerekli olmasıdır (KVKK madde
+          5/2-c). Yazışmalar Gmail kutumda kalır, silinmesini isterseniz silerim.
+        </p>
+
+        <h2>Site ölçümü</h2>
+        <p>
+          Hangi sayfaların okunduğunu ve sitenin nerede aksadığını görmek için anonim bir ölçüm
+          kullanırım. Çerez kullanılmaz, size bir kimlik numarası verilmez ve IP adresinizi
+          kaydetmem. IP adresi sadece aşırı istekleri sınırlamak için o an kullanılır. Kaydedilen
+          bilgiler:
+        </p>
+        <ul>
+          <li>
+            Açtığınız sayfa ve geldiğiniz sitenin adı (örneğin google.com) ya da bağlantıdaki kaynak
+            etiketi
+          </li>
+          <li>Ziyaretinizin ilk sayfası ve o sayfaya nereden geldiğiniz</li>
+          <li>Cihazınızın telefon mu bilgisayar mı olduğu</li>
+          <li>Cloudflare'in bağlantınızdan tahmin ettiği yaklaşık şehir ve ülke</li>
+          <li>
+            Tıkladığınız iletişim ve dış site bağlantıları ile iletişim bağlantısının bulunduğu
+            hizmet ya da yazı
+          </li>
+          <li>Açtığınız sık sorulan sorular</li>
+          <li>
+            Formda seçtiğiniz konu ve formun nereye kadar ilerlediği, örneğin gönderilip
+            gönderilmediği ya da hangi alanın eksik kaldığı (yazdıklarınız değil)
+          </li>
+          <li>Sayfada ve bölümlerinde geçirdiğiniz süre, bir yazının ne kadarını okuduğunuz</li>
+          <li>Sayfada oluşan yazılım hataları</li>
+        </ul>
+        <p>
+          Bu bilgilerin her biri ziyaretinizin ilk sayfası ve kaynağıyla birlikte kaydedilir.
+          Böylece bir mesajın hangi sayfadan geldiğini görebilirim. İlk sayfa ve kaynak, sekme açık
+          kaldığı sürece tarayıcınızın oturum deposunda da tutulur ve sekmeyi kapattığınızda oradan
+          silinir. Kayıtlar Cloudflare Analytics Engine'de üç ay durur, sonra kendiliğinden silinir.
+          Tarayıcınız Global Privacy Control (GPC) sinyali gönderiyorsa bu ölçüm hiç çalışmaz.
+          Ölçümü kendi cihazınızda kapatmak isterseniz sitedeki herhangi bir sayfayı adresinin
+          sonuna <code>?olcum=kapat</code> ekleyerek açabilirsiniz. Hukuki sebebi, kişisel
+          haklarınıza dokunmadan sitenin işleyişini izleme konusundaki meşru menfaatimdir (KVKK
+          madde 5/2-f).
+        </p>
+        <p>
+          Ayrıca Cloudflare Web Analytics, çerez kullanmadan ziyaret sayılarını ve sayfaların açılış
+          hızını ölçer. Sayfalarda reklam ya da sosyal medya takip kodu yoktur.
+        </p>
+
+        <h2>Güvenlik raporları</h2>
+        <p>
+          Sitenin güvenlik politikası bir dosyayı engellerse tarayıcınız bunu bana bildirebilir.
+          Raporda engellenen adresin alan adı, sayfanın adresi ve yaklaşık şehir ile ülke yer alır.
+        </p>
+
+        <h2>Tarayıcınızda kalanlar</h2>
+        <p>
+          Seçtiğiniz tema (açık ya da koyu) tarayıcınızda saklanır, hiçbir sunucuya gönderilmez.
+          Ölçümü kapattıysanız bu tercih de tarayıcınızda durur. Bir bağlantıdan iletişim formuna
+          taşınan konu da (örneğin geldiğiniz yazının adı) tarayıcınızda tutulur ve mesaj kutusuna
+          önceden yazılır. Formu gönderirseniz mesajınızla birlikte bana ulaşır. Ölçüm ise sadece
+          tıklanan bağlantıyı kaydeder, mesajınızı kaydetmez.
+        </p>
+
+        <h2>Hizmet sağlayıcılar</h2>
+        <p>
+          Site, alan adı, e-posta yönlendirme ve ölçüm Cloudflare üzerinde çalışır. Form EmailJS ile
+          iletilir, e-postalar Google'ın Gmail hizmetinde durur. Bu hizmetlerin sunucuları yurt
+          dışındadır, dolayısıyla yukarıdaki bilgiler yurt dışında işlenir.
+        </p>
+
+        <h2>Haklarınız</h2>
+        <p>
+          KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenebilir,
+          işlendiyse bilgi ve aktarıldığı kişileri sorabilir, eksik ya da yanlışsa düzeltilmesini,
+          gerekirse silinmesini isteyebilir ve işlenmesine itiraz edebilirsiniz. Kanuna aykırı
+          işleme yüzünden bir zarara uğradıysanız giderilmesini de talep edebilirsiniz.
+        </p>
+        <p>
+          Başvurunuzu <a href={`mailto:${EMAIL}`}>{EMAIL}</a> adresine e-postayla iletebilirsiniz.
+          Talebinizi en geç 30 gün içinde ücretsiz olarak sonuçlandırırım.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
