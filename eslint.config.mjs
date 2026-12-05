@@ -3,7 +3,7 @@ import tsPlugin from "@typescript-eslint/eslint-plugin";
 import astroPlugin from "eslint-plugin-astro";
 import reactHooks from "eslint-plugin-react-hooks";
 
-const tsFiles = ["src/**/*.{ts,tsx}"];
+const tsFiles = ["src/**/*.{ts,tsx}", "worker/**/*.ts"];
 
 export default [
   {

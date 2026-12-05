@@ -253,7 +253,7 @@ const extraSchemas = faqSchema ? [blogSchema, breadcrumb, faqSchema] : [blogSche
           </h2>
           <div class="mt-6 divide-y divide-gray-200 border-y border-gray-200 dark:divide-dark-700 dark:border-dark-700">
             {faq.map((item) => (
-              <details class="group [&_summary::-webkit-details-marker]:hidden">
+              <details class="group [&_summary::-webkit-details-marker]:hidden" data-faq>
                 <summary class="text-heading flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-lg font-semibold transition-colors hover:text-primary-700 dark:hover:text-primary-300">
                   {item.question}
                   <span class="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary-50 text-primary-600 ring-1 ring-primary-100 transition-transform duration-300 group-open:rotate-45 dark:bg-primary-400/10 dark:text-primary-300 dark:ring-primary-400/20">
@@ -277,7 +277,10 @@ const extraSchemas = faqSchema ? [blogSchema, breadcrumb, faqSchema] : [blogSche
         </section>
       )}
 
-      <footer class="mt-16 border-t border-gray-100 pt-10 dark:border-dark-800">
+      <footer
+        class="mt-16 border-t border-gray-100 pt-10 dark:border-dark-800"
+        data-place="post-end"
+      >
         <ul class="flex flex-wrap gap-2" aria-label="Etiketler">
           {entry.data.tags.map((tag) => (
             <li class="badge-neutral">#{tag}</li>

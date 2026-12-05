@@ -48,6 +48,7 @@ PUBLIC_YANDEX_VERIFICATION=
 - `src/content`: blog posts (Markdown) and case studies (MDX)
 - `src/lib`: project data, reviews and SEO helpers
 - `src/styles/globals.css`: Tailwind theme and shared classes
+- `worker`: a small Cloudflare Worker that stores anonymous, cookieless page events and CSP reports in Analytics Engine, with the queries I read them with
 
 The case studies are Turkish versions of [mobilteknolojileri/case-studies](https://github.com/mobilteknolojileri/case-studies). Commit messages follow [docs/conventions/commit.md](docs/conventions/commit.md).
 
