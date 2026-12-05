@@ -47,10 +47,11 @@ GROUP BY page, question ORDER BY opened DESC;
 
 -- Average time per page view (seconds) and average share of the article read (percent).
 -- Both are summed per page and divided by its views, since one view can send several rows.
+-- if() needs both branches of one type, so the weighted sums fall back to 0.0, not 0.
 SELECT blob3 AS page,
   SUM(if(blob1 = 'view', _sample_interval, 0)) AS views,
-  SUM(if(blob1 = 'time' AND blob2 = 'page', _sample_interval * double1, 0)) / SUM(if(blob1 = 'view', _sample_interval, 0)) AS avg_seconds,
-  SUM(if(blob1 = 'read', _sample_interval * double1, 0)) / SUM(if(blob1 = 'view', _sample_interval, 0)) AS avg_read_percent
+  SUM(if(blob1 = 'time' AND blob2 = 'page', _sample_interval * double1, 0.0)) / SUM(if(blob1 = 'view', _sample_interval, 0)) AS avg_seconds,
+  SUM(if(blob1 = 'read', _sample_interval * double1, 0.0)) / SUM(if(blob1 = 'view', _sample_interval, 0)) AS avg_read_percent
 FROM mobilteknolojileri_events
 WHERE timestamp > NOW() - INTERVAL '30' DAY AND (blob1 = 'view' OR blob1 = 'time' OR blob1 = 'read') AND blob2 != 'not-found'
 GROUP BY page HAVING views > 0 ORDER BY views DESC;
