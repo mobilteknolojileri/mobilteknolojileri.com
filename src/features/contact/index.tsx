@@ -12,6 +12,9 @@ const SUBJECT_KEY = "contact-subject";
 const TOPIC_EVENT = "contact:topic";
 const TOPIC_KEY = "contact-topic";
 
+// Read by src/scripts/analytics.ts
+const FORM_EVENT = "contact:form";
+
 const MIN_SUBMIT_DELAY_MS = 2500;
 const MAX_MESSAGE_LENGTH = 2000;
 const CONTACT_EMAIL = "bilgi@mobilteknolojileri.com";
@@ -52,6 +55,9 @@ const TOPICS = {
 } as const;
 
 type Topic = keyof typeof TOPICS;
+
+const reportStep = (step: "sent" | "mail-app" | "failed" | "invalid", reason?: string) =>
+  window.dispatchEvent(new CustomEvent(FORM_EVENT, { detail: { step, reason } }));
 
 const inputClass =
   "text-heading w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-hidden transition placeholder:text-gray-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15 dark:border-dark-600 dark:bg-dark-900 dark:placeholder:text-gray-500 dark:focus:border-primary-400 dark:focus:ring-primary-400/20";
@@ -154,21 +160,25 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
     }
 
     if (Date.now() - mountedAtRef.current < MIN_SUBMIT_DELAY_MS) {
+      reportStep("invalid", "too-fast");
       toast.error("Lütfen formu doldurup birkaç saniye sonra tekrar gönderin.");
       return;
     }
 
     if (trimmedName.length < 2) {
+      reportStep("invalid", "name");
       toast.error("Lütfen geçerli bir isim girin.");
       return;
     }
 
     if (trimmedMessage.length < 10) {
+      reportStep("invalid", "short");
       toast.error("Mesajınız çok kısa görünüyor.");
       return;
     }
 
     if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+      reportStep("invalid", "long");
       toast.error("Mesajınız çok uzun. Lütfen kısaltın.");
       return;
     }
@@ -189,6 +199,7 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
 
     // No EmailJS config: open the visitor's mail app instead
     if (!isConfigured) {
+      reportStep("mail-app");
       openMailApp("E-posta uygulamanız açılıyor, mesajınızı oradan gönderebilirsiniz.");
       return;
     }
@@ -208,6 +219,7 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
         emailjsConfig.publicKey,
       );
 
+      reportStep("sent");
       setSubmitStatus({
         type: "success",
         message: "Mesajınız bana ulaştı, teşekkürler. Yanıtımı e-posta adresinize yazacağım.",
@@ -216,6 +228,7 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
       mountedAtRef.current = Date.now();
     } catch (error) {
       if (import.meta.env.DEV) console.error("EmailJS send failed:", error);
+      reportStep("failed");
       // The message still reaches the inbox through the visitor's mail app
       openMailApp(
         "Mesaj buradan gönderilemedi. E-posta uygulamanız açılıyor, oradan gönderebilirsiniz.",
