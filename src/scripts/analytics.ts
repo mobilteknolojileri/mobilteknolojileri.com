@@ -187,7 +187,7 @@ function start() {
   });
   window.addEventListener("contact:form", (event) => {
     const { step, reason } = (event as CustomEvent<{ step: string; reason?: string }>).detail;
-    send([{ type: "form", target: step, place: topic(), detail: reason }]);
+    send([{ type: "form", target: step, place: topic(), detail: reason && cleanText(reason) }]);
   });
   // The browser's own checks (required, minlength, email format) stop a submit before the island
   // sees it. invalid fires once per failing field and doesn't bubble, so only the first is sent.

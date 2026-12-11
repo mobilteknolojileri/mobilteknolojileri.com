@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaRegLightbulb } from "react-icons/fa";
-import emailjs from "@emailjs/browser";
 import toast, { Toaster } from "react-hot-toast";
 
 import { BionlukIcon, GmailIcon } from "@/components/icons/brands";
@@ -15,6 +14,7 @@ const TOPIC_KEY = "contact-topic";
 // Read by src/scripts/analytics.ts
 const FORM_EVENT = "contact:form";
 
+const SEND_PATH = "/mesaj";
 const MIN_SUBMIT_DELAY_MS = 2500;
 const MAX_MESSAGE_LENGTH = 2000;
 const CONTACT_EMAIL = "bilgi@mobilteknolojileri.com";
@@ -59,18 +59,17 @@ type Topic = keyof typeof TOPICS;
 const reportStep = (step: "sent" | "mail-app" | "failed" | "invalid", reason?: string) =>
   window.dispatchEvent(new CustomEvent(FORM_EVENT, { detail: { step, reason } }));
 
+// The Worker answers a failed send with its status and an error code; a dropped connection
+// rejects with a TypeError
+class SendError extends Error {}
+
+const failReason = (error: unknown) =>
+  error instanceof SendError ? error.message : error instanceof Error ? error.name : "unknown";
+
 const inputClass =
   "text-heading w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-hidden transition placeholder:text-gray-400 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15 dark:border-dark-600 dark:bg-dark-900 dark:placeholder:text-gray-500 dark:focus:border-primary-400 dark:focus:ring-primary-400/20";
 
-interface ContactProps {
-  emailjsConfig: {
-    serviceId: string;
-    templateId: string;
-    publicKey: string;
-  };
-}
-
-const Contact = ({ emailjsConfig }: ContactProps) => {
+const Contact = () => {
   const [topic, setTopic] = useState<Topic>("project");
   const [formData, setFormData] = useState({
     name: "",
@@ -85,9 +84,6 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
     message: string;
   }>({ type: null, message: "" });
   const mountedAtRef = useRef(0);
-  const isConfigured = Boolean(
-    emailjsConfig.serviceId && emailjsConfig.templateId && emailjsConfig.publicKey,
-  );
 
   // Subject passed from a service card. A click before hydration waits in sessionStorage.
   useEffect(() => {
@@ -137,16 +133,7 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
 
   useEffect(() => {
     mountedAtRef.current = Date.now();
-    if (isConfigured) {
-      emailjs.init({
-        publicKey: emailjsConfig.publicKey,
-        blockHeadless: true,
-        limitRate: { throttle: 10_000 },
-      });
-    } else if (import.meta.env.DEV) {
-      console.warn("EmailJS env vars are missing; the contact form falls back to mailto.");
-    }
-  }, [isConfigured, emailjsConfig.publicKey]);
+  }, []);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -185,39 +172,41 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
 
     setSubmitStatus({ type: null, message: "" });
 
-    // Topic and model go into the body so the EmailJS template doesn't need new fields
     const trimmedModel = topic === "support" ? formData.model.trim() : "";
-    const header = `Konu: ${TOPICS[topic].label}${trimmedModel ? `\nModel: ${trimmedModel}` : ""}`;
-    const message = `${header}\n\n${trimmedMessage}`;
 
     const openMailApp = (note: string) => {
+      const header = `Konu: ${TOPICS[topic].label}${trimmedModel ? `\nModel: ${trimmedModel}` : ""}`;
       const subject = encodeURIComponent(`mobilteknolojileri.com üzerinden mesaj: ${trimmedName}`);
-      const body = encodeURIComponent(`${message}\n\n${trimmedName} <${trimmedEmail}>`);
+      const body = encodeURIComponent(
+        `${header}\n\n${trimmedMessage}\n\n${trimmedName} <${trimmedEmail}>`,
+      );
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
       setSubmitStatus({ type: "success", message: note });
     };
 
-    // No EmailJS config: open the visitor's mail app instead
-    if (!isConfigured) {
-      reportStep("mail-app");
-      openMailApp("E-posta uygulamanız açılıyor, mesajınızı oradan gönderebilirsiniz.");
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
-      // The recipient is fixed in the EmailJS template
-      await emailjs.send(
-        emailjsConfig.serviceId,
-        emailjsConfig.templateId,
-        {
-          from_name: trimmedName,
-          from_email: trimmedEmail,
-          message,
-        },
-        emailjsConfig.publicKey,
-      );
+      // The Worker mails it to the owner's inbox (worker/index.ts)
+      const response = await fetch(SEND_PATH, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic,
+          name: trimmedName,
+          email: trimmedEmail,
+          model: trimmedModel,
+          message: trimmedMessage,
+        }),
+      });
+      if (!response.ok) {
+        const data: unknown = await response.json().catch(() => null);
+        const code =
+          data && typeof data === "object" && "error" in data && typeof data.error === "string"
+            ? data.error
+            : "";
+        throw new SendError(`${response.status} ${code}`.trim());
+      }
 
       reportStep("sent");
       setSubmitStatus({
@@ -227,8 +216,8 @@ const Contact = ({ emailjsConfig }: ContactProps) => {
       setFormData({ name: "", email: "", model: "", message: "", company: "" });
       mountedAtRef.current = Date.now();
     } catch (error) {
-      if (import.meta.env.DEV) console.error("EmailJS send failed:", error);
-      reportStep("failed");
+      if (import.meta.env.DEV) console.error("Contact send failed:", error);
+      reportStep("failed", failReason(error));
       // The message still reaches the inbox through the visitor's mail app
       openMailApp(
         "Mesaj buradan gönderilemedi. E-posta uygulamanız açılıyor, oradan gönderebilirsiniz.",

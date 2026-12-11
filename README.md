@@ -28,12 +28,9 @@ The dev server runs at http://localhost:4321.
 
 ## Environment
 
-Nothing is required. With these set, the contact form sends mail through EmailJS (without them it opens the visitor's mail app) and the search console verification tags are added:
+Nothing is required. With these set, the search console verification tags are added:
 
 ```bash
-PUBLIC_EMAILJS_SERVICE_ID=
-PUBLIC_EMAILJS_TEMPLATE_ID=
-PUBLIC_EMAILJS_PUBLIC_KEY=
 PUBLIC_SITE_URL=https://mobilteknolojileri.com
 PUBLIC_GOOGLE_VERIFICATION=
 PUBLIC_BING_VERIFICATION=

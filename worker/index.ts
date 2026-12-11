@@ -1,6 +1,7 @@
 // The site is static. This Worker only answers /olay (the site's own measurement, sent by
-// src/scripts/analytics.ts) and /csp-rapor (browsers' Content-Security-Policy violation reports).
-// run_worker_first in wrangler.json sends only those two paths here; everything else, the 404 page
+// src/scripts/analytics.ts), /csp-rapor (browsers' Content-Security-Policy violation reports) and
+// /mesaj (the contact form, mailed to the owner's verified Email Routing address).
+// run_worker_first in wrangler.json sends only those paths here; everything else, the 404 page
 // included, is served by the assets directly. The ASSETS fallback below is a safety net.
 // Rows go to Analytics Engine, which keeps them three months (queries: worker/queries.sql).
 // No cookie, visitor id, IP or user agent is stored. The IP is only the rate limit's key.
@@ -10,13 +11,26 @@ interface Env {
   EVENTS: {
     writeDataPoint(point: { indexes?: string[]; blobs?: string[]; doubles?: number[] }): void;
   };
-  LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  LIMITER: RateLimit;
+  CONTACT_LIMITER: RateLimit;
+  EMAIL: {
+    send(message: {
+      from: { email: string; name: string };
+      to: string;
+      replyTo: { email: string; name: string };
+      subject: string;
+      text: string;
+    }): Promise<{ messageId: string }>;
+  };
 }
+
+type RateLimit = { limit(options: { key: string }): Promise<{ success: boolean }> };
 
 type CfRequest = Request & { cf?: { city?: string; country?: string } };
 
 const EVENT_PATH = "/olay";
 const CSP_PATH = "/csp-rapor";
+const CONTACT_PATH = "/mesaj";
 const MAX_BODY = 16_384;
 // Chrome sends a page's CSP reports in one request, about 1 KB each and up to 100 of them
 const MAX_CSP_BODY = 131_072;
@@ -199,6 +213,81 @@ function readViolations(body: string, host: string): Violation[] {
   return [...violations.values()];
 }
 
+// The only address the EMAIL binding may send to (allowed_destination_addresses in wrangler.json)
+const INBOX = "mobilteknolojileri@gmail.com";
+const SENDER = { email: "form@mobilteknolojileri.com", name: "Mobil Teknolojileri" };
+const TOPICS: Record<string, string> = { project: "Yazılım projesi", support: "Android destek" };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type ContactMessage = {
+  topic: string;
+  name: string;
+  email: string;
+  model: string;
+  message: string;
+};
+
+const field = (x: unknown) => (typeof x === "string" ? x.trim() : "");
+
+/** Same limits as the form in src/features/contact; line breaks are kept only in the message */
+function readMessage(body: string): ContactMessage | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return null;
+  }
+  if (!isObject(data)) return null;
+  const topic = field(data.topic);
+  const name = field(data.name).replace(/\s+/g, " ");
+  const email = field(data.email);
+  const model = field(data.model).replace(/\s+/g, " ");
+  const message = field(data.message).replace(/\r\n?/g, "\n");
+  if (!Object.hasOwn(TOPICS, topic)) return null;
+  if (name.length < 2 || name.length > 100) return null;
+  if (email.length > 254 || !EMAIL.test(email)) return null;
+  if (model.length > 80 || message.length < 10 || message.length > 2000) return null;
+  return { topic, name, email, model: topic === "support" ? model : "", message };
+}
+
+const json = (status: number, data: Record<string, unknown>) =>
+  Response.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+  });
+
+async function handleContact(request: Request, env: Env, url: URL): Promise<Response> {
+  if (request.headers.get("Origin") !== url.origin) return json(403, { error: "origin" });
+  if (BOT.test(request.headers.get("User-Agent") ?? "bot")) return json(403, { error: "bot" });
+  const { success } = await env.CONTACT_LIMITER.limit({
+    key: request.headers.get("CF-Connecting-IP") ?? "local",
+  });
+  if (!success) return json(429, { error: "rate" });
+
+  const body = await request.text();
+  const msg = body.length <= MAX_BODY ? readMessage(body) : null;
+  if (!msg) return json(400, { error: "invalid" });
+
+  const header = `Konu: ${TOPICS[msg.topic]}${msg.model ? `\nModel: ${msg.model}` : ""}`;
+  try {
+    await env.EMAIL.send({
+      from: SENDER,
+      to: INBOX,
+      replyTo: { email: msg.email, name: msg.name },
+      subject: `Yeni İletişim Formu - ${msg.name}`,
+      text: `${header}\n\n${msg.message}\n\n${msg.name} <${msg.email}>`,
+    });
+  } catch (error) {
+    // Only the code is logged, never the visitor's message or address
+    const code = (error as { code?: unknown }).code;
+    const reason =
+      typeof code === "string" ? code : error instanceof Error ? error.name : "unknown";
+    console.error("contact send failed", reason);
+    return json(502, { error: reason });
+  }
+  return json(200, { ok: true });
+}
+
 const empty = (status: number, headers: Record<string, string> = {}) =>
   new Response(null, {
     status,
@@ -208,12 +297,15 @@ const empty = (status: number, headers: Record<string, string> = {}) =>
 export default {
   async fetch(request: CfRequest, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname !== EVENT_PATH && url.pathname !== CSP_PATH) return env.ASSETS.fetch(request);
+    if (![EVENT_PATH, CSP_PATH, CONTACT_PATH].includes(url.pathname)) {
+      return env.ASSETS.fetch(request);
+    }
 
     if (request.method !== "POST") return empty(405, { Allow: "POST" });
     const maxBody = url.pathname === CSP_PATH ? MAX_CSP_BODY : MAX_BODY;
     const declared = Number(request.headers.get("Content-Length") ?? 0);
     if (declared > maxBody) return empty(413);
+    if (url.pathname === CONTACT_PATH) return handleContact(request, env, url);
     const body = await request.text();
     if (body.length === 0 || body.length > maxBody) return empty(400);
     if (BOT.test(request.headers.get("User-Agent") ?? "bot")) return empty(204);

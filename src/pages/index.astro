@@ -14,12 +14,6 @@ import { FAQ_DATA } from "@/features/faq/data";
 import { getLocalBusinessSchema, getFAQSchema, getWebSiteSchema } from "@/lib/seo/schema";
 
 const extraSchemas = [getWebSiteSchema(), getLocalBusinessSchema(), getFAQSchema(FAQ_DATA)];
-
-const emailjsConfig = {
-  serviceId: import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || "",
-  templateId: import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || "",
-  publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || "",
-};
 ---
 
 <BaseLayout
@@ -36,5 +30,5 @@ const emailjsConfig = {
   <Background />
   <Process />
   <Faq items={FAQ_DATA} />
-  <Contact client:visible emailjsConfig={emailjsConfig} />
+  <Contact client:visible />
 </BaseLayout>

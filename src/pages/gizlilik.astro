@@ -6,7 +6,7 @@ import { generateMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbSchema } from "@/lib/seo/schema";
 
 // Keep in step with src/scripts/analytics.ts and worker/index.ts: this page lists what they record
-const UPDATED = "5 Aralık 2026";
+const UPDATED = "11 Aralık 2026";
 const EMAIL = SITE_CONFIG.links.email;
 
 const metadata = generateMetadata({
@@ -47,7 +47,7 @@ const extraSchemas = [
         <h2>İletişim formu ve e-posta</h2>
         <p>
           Formu gönderdiğinizde adınız, e-posta adresiniz, seçtiğiniz konu, Android destek için
-          yazdıysanız telefon modeliniz ve mesajınız EmailJS hizmeti üzerinden e-posta olarak bana
+          yazdıysanız telefon modeliniz ve mesajınız Cloudflare üzerinden e-posta olarak bana
           ulaşır. Form gönderilemezse kendi e-posta uygulamanız açılır ve mesaj oradan gider. Bana
           doğrudan e-posta yazdığınızda da mesajınız aynı Gmail kutusuna düşer.
         </p>
@@ -81,7 +81,8 @@ const extraSchemas = [
           <li>Açtığınız sık sorulan sorular</li>
           <li>
             Formda seçtiğiniz konu ve formun nereye kadar ilerlediği, örneğin gönderilip
-            gönderilmediği ya da hangi alanın eksik kaldığı (yazdıklarınız değil)
+            gönderilmediği, hangi alanın eksik kaldığı ya da gönderilemediyse gönderim hizmetinin
+            verdiği hata kodu ve kısa hata metni (yazdıklarınız değil)
           </li>
           <li>Sayfada ve bölümlerinde geçirdiğiniz süre, bir yazının ne kadarını okuduğunuz</li>
           <li>Sayfada oluşan yazılım hataları</li>
@@ -119,9 +120,9 @@ const extraSchemas = [
 
         <h2>Hizmet sağlayıcılar</h2>
         <p>
-          Site, alan adı, e-posta yönlendirme ve ölçüm Cloudflare üzerinde çalışır. Form EmailJS ile
-          iletilir, e-postalar Google'ın Gmail hizmetinde durur. Bu hizmetlerin sunucuları yurt
-          dışındadır, dolayısıyla yukarıdaki bilgiler yurt dışında işlenir.
+          Site, alan adı, iletişim formu, e-posta yönlendirme ve ölçüm Cloudflare üzerinde çalışır.
+          E-postalar Google'ın Gmail hizmetinde durur. Bu hizmetlerin sunucuları yurt dışındadır,
+          dolayısıyla yukarıdaki bilgiler yurt dışında işlenir.
         </p>
 
         <h2>Haklarınız</h2>

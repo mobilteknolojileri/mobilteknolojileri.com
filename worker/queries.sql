@@ -27,7 +27,9 @@ WHERE timestamp > NOW() - INTERVAL '30' DAY AND blob1 = 'click'
 GROUP BY target, page, place, detail ORDER BY clicks DESC;
 
 -- Contact form funnel by topic: start, invalid (with reason: the island's own check, or the field
--- and check the browser stopped, such as email-format), sent, mail-app, failed
+-- and check the browser stopped, such as email-format), sent, failed (with the Worker's status and
+-- error code, such as 502 e_delivery_failed, or typeerror for a dropped connection). mail-app
+-- rows come from the EmailJS form before December 2026.
 SELECT blob4 AS topic, blob2 AS step, blob11 AS reason, SUM(_sample_interval) AS times
 FROM mobilteknolojileri_events
 WHERE timestamp > NOW() - INTERVAL '30' DAY AND blob1 = 'form'
