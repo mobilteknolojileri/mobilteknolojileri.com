@@ -12,6 +12,9 @@ const files = execFileSync("git", ["diff", "--name-only", `${base}..${to}`], { e
   .split("\n")
   .filter(Boolean);
 
+// Unlisted pages (UNLISTED_PATHS in astro.config.mjs) are never announced
+const UNLISTED = new Set(["/calisma/plan"]);
+
 const paths = new Set();
 for (const file of files) {
   const post = file.match(/^src\/content\/blog\/([^/]+)\.mdx?$/);
@@ -22,6 +25,8 @@ for (const file of files) {
   else if (page && !/[[_]/.test(page[1])) paths.add(`/${page[1].replace(/(^|\/)index$/, "")}`);
   else if (file === "src/lib/constants.ts") paths.add("/portfolio").add("/");
 }
+
+for (const path of UNLISTED) paths.delete(path);
 
 if (paths.size === 0) {
   console.log("No page changed, nothing to send");

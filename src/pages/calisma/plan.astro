@@ -1,0 +1,250 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { DAYS } from "@/features/study/plan-data";
+
+// The owner's personal study plan. Unlisted on purpose: no navigation link, noindex,
+// left out of the sitemap (astro.config.mjs) and of IndexNow (scripts/indexnow.mjs).
+// Ticks live in localStorage, so each device keeps its own progress.
+
+const formatMinutes = (minutes: number) =>
+  minutes >= 60 ? `${Math.floor(minutes / 60)} sa ${minutes % 60} dk` : `${minutes} dk`;
+const videoMinutes = (day: (typeof DAYS)[number]) =>
+  day.videos.reduce((sum, video) => sum + video.minutes, 0);
+const itemCount = (day: (typeof DAYS)[number]) => day.videos.length + day.tasks.length;
+const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
+---
+
+<BaseLayout
+  title="Çalışma planı"
+  description="Kişisel çalışma planı."
+  robots={{ index: false, follow: false }}
+>
+  <section class="section-container section-padding max-w-4xl pt-28 pb-20 sm:pt-36" data-study>
+    <h1 class="sr-only">Çalışma planı</h1>
+
+    <div class="card p-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-muted">İlerleme</span>
+        <span data-progress-label class="text-heading font-semibold tabular-nums">
+          0
+        </span>
+      </div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-dark-700">
+        <div
+          data-progress-bar
+          class="h-full w-0 rounded-full bg-linear-to-r from-blue-600 to-sky-400 transition-[width] duration-500"
+        ></div>
+      </div>
+    </div>
+
+    <nav aria-label="Günler" class="mt-6 flex gap-2 overflow-x-auto pb-2">
+      {DAYS.map((day) => (
+        <a
+          href={`#gun-${day.no}`}
+          data-day-chip={day.date}
+          class="shrink-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-center transition hover:border-blue-400 data-today:border-blue-600 data-today:bg-blue-600 data-today:text-white dark:border-dark-700 dark:bg-dark-800 dark:hover:border-blue-400 dark:data-today:border-blue-500 dark:data-today:bg-blue-600"
+        >
+          <span class="block text-sm font-bold">{day.no}</span>
+          <span class="block text-xs opacity-75">{shortDate(day.label)}</span>
+        </a>
+      ))}
+    </nav>
+
+    {DAYS.map((day) => (
+      <details
+        id={`gun-${day.no}`}
+        data-day={day.date}
+        class="card group mt-4 scroll-mt-28 overflow-hidden"
+      >
+        <summary class="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br from-blue-600 to-sky-500 text-lg font-bold text-white">
+            {day.no}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-semibold text-blue-600 dark:text-blue-400">
+              {day.label}
+            </span>
+            <span class="text-heading block leading-snug font-semibold">{day.title}</span>
+          </span>
+          <span class="text-muted shrink-0 text-sm tabular-nums" data-day-count>
+            0/{itemCount(day)}
+          </span>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            class="text-muted size-5 shrink-0 transition-transform group-open:rotate-180"
+          >
+            <path
+              d="M5 8l5 5 5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </summary>
+
+        <div class="border-t border-gray-100 p-4 sm:p-5 dark:border-dark-700">
+          <div class="flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-2 text-sm">
+              {day.flag && (
+                <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-1.5 text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
+                  {day.flag}
+                </p>
+              )}
+              {day.info && (
+                <p class="rounded-lg border-l-4 border-blue-500 bg-blue-50 px-3 py-1.5 text-blue-900 dark:bg-blue-400/10 dark:text-blue-200">
+                  {day.info}
+                </p>
+              )}
+              <p class="text-muted">{day.videos.length > 0 ? `Not: ${day.notes}` : day.notes}</p>
+            </div>
+            <div
+              class="w-44 shrink-0 self-center rounded-xl bg-white p-1.5 ring-1 ring-gray-200 sm:self-start dark:bg-white/95 dark:ring-0"
+              set:html={day.figure}
+            />
+          </div>
+
+          <div
+            class:list={["mt-5 grid gap-6", day.videos.length > 0 && "md:grid-cols-[1fr_1.25fr]"]}
+          >
+            {day.videos.length > 0 && (
+              <div>
+                <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                  İzle · {formatMinutes(videoMinutes(day))}
+                </h2>
+                <ul class="space-y-0.5">
+                  {day.videos.map((video, index) => (
+                    <li class="flex items-center gap-2.5 rounded-lg px-1.5 py-1 hover:bg-blue-50/60 dark:hover:bg-blue-400/5">
+                      <input
+                        type="checkbox"
+                        data-check={`d${day.no}-v${index + 1}`}
+                        aria-label={`İzledim: ${video.title.replace(/<[^>]+>/g, "")}`}
+                        class="size-4 shrink-0 accent-blue-600"
+                      />
+                      <a
+                        href={`https://youtu.be/${video.id}`}
+                        target="_blank"
+                        rel="noopener"
+                        class="min-w-0 flex-1 text-sm text-blue-700 hover:underline dark:text-blue-300"
+                        set:html={video.title}
+                      />
+                      <span class="text-muted shrink-0 text-xs tabular-nums">
+                        {video.minutes} dk
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div>
+              <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                Kendin çöz
+              </h2>
+              <ol class="space-y-3">
+                {day.tasks.map((task) => (
+                  <li class="flex gap-2.5">
+                    <input
+                      id={task.id}
+                      type="checkbox"
+                      data-check={task.id}
+                      class="mt-1 size-4 shrink-0 accent-blue-600"
+                    />
+                    <div class="min-w-0 flex-1 text-sm">
+                      <label
+                        for={task.id}
+                        class="text-body block cursor-pointer leading-relaxed"
+                        set:html={task.html}
+                      />
+                      {(task.note || task.exams.length > 0) && (
+                        <div class="mt-1 flex flex-wrap gap-1.5">
+                          {task.note && (
+                            <span class="rounded-md bg-gray-100 px-1.5 py-0.5 text-xs text-gray-600 dark:bg-dark-700 dark:text-dark-200">
+                              Not {task.note}
+                            </span>
+                          )}
+                          {task.exams.map((exam) => (
+                            <span class="rounded-md bg-blue-50 px-1.5 py-0.5 text-xs text-blue-700 dark:bg-blue-400/10 dark:text-blue-300">
+                              {exam}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {task.warning && (
+                        <p class="mt-1.5 rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
+                          ⚠ {task.warning}
+                        </p>
+                      )}
+                      {task.answer && (
+                        <details class="mt-1.5">
+                          <summary class="cursor-pointer text-xs font-semibold text-blue-600 dark:text-blue-400">
+                            Cevap
+                          </summary>
+                          <div
+                            class="text-body mt-1.5 rounded-lg bg-blue-50/70 px-3 py-2 leading-relaxed dark:bg-blue-400/10"
+                            set:html={task.answer}
+                          />
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </details>
+    ))}
+  </section>
+</BaseLayout>
+
+<script>
+  const KEY = "calisma-plani";
+
+  let saved: Record<string, boolean> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, boolean>;
+  } catch {
+    saved = {};
+  }
+
+  const boxes = [...document.querySelectorAll<HTMLInputElement>("[data-check]")];
+  const bar = document.querySelector<HTMLElement>("[data-progress-bar]");
+  const label = document.querySelector<HTMLElement>("[data-progress-label]");
+
+  function update() {
+    const done = boxes.filter((box) => box.checked).length;
+    if (bar) bar.style.width = `${(100 * done) / boxes.length}%`;
+    if (label) label.textContent = `${done} / ${boxes.length}`;
+    for (const day of document.querySelectorAll<HTMLElement>("[data-day]")) {
+      const inside = [...day.querySelectorAll<HTMLInputElement>("[data-check]")];
+      const count = day.querySelector<HTMLElement>("[data-day-count]");
+      if (count)
+        count.textContent = `${inside.filter((box) => box.checked).length}/${inside.length}`;
+    }
+  }
+
+  for (const box of boxes) {
+    box.checked = Boolean(saved[box.dataset.check ?? ""]);
+    box.addEventListener("change", () => {
+      saved[box.dataset.check ?? ""] = box.checked;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch {
+        // Private mode: ticks last for this visit only
+      }
+      update();
+    });
+  }
+  update();
+
+  const today = new Date();
+  const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const todayCard = document.querySelector<HTMLDetailsElement>(`[data-day="${iso}"]`);
+  const firstCard = document.querySelector<HTMLDetailsElement>("[data-day]");
+  const openCard =
+    todayCard ?? (firstCard && iso < (firstCard.dataset.day ?? "") ? firstCard : null);
+  if (openCard) openCard.open = true;
+  document.querySelector(`[data-day-chip="${iso}"]`)?.setAttribute("data-today", "");
+</script>

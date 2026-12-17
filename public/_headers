@@ -23,6 +23,10 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
+# The owner's private study page stays out of search results
+/calisma/*
+  X-Robots-Tag: noindex, nofollow
+
 # The Markdown copies are for agents; search engines keep indexing the HTML pages
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
