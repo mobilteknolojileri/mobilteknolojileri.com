@@ -65,9 +65,9 @@ const isPrimary = (project: Project) =>
   Boolean(project.featured || project.status === "live" || project.caseStudy) ||
   project.kind === "open-source";
 
-/** The projects both files list, featured first. fabric-detection stays out of both. */
+/** The projects both files list, featured first. */
 export function listedProjects() {
-  const projects = PROJECTS.filter((project) => project.slug !== "fabric-detection").sort(
+  const projects = [...PROJECTS].sort(
     (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
   );
   return {

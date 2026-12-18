@@ -397,50 +397,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "fabric-detection",
-    title: "Kumaş Kusuru Tespiti",
-    description:
-      "Kumaştaki delikleri fotoğraftan bulan sistem: Flutter uygulaması fotoğrafı FastAPI servisine gönderir, orada TensorFlow Lite'a aktarılmış bir YOLOv8 modeli çalışır.",
-    category: "AI",
-    kind: "own",
-    status: "archived",
-    technologies: ["YOLOv8", "Python", "ONNX", "TensorFlow Lite", "OpenCV", "FastAPI", "Flutter"],
-    color: "from-green-500 to-teal-500",
-    image: "/assets/projects/fabric-detection/hero.webp",
-    metrics: [
-      { value: "%95,1", label: "mAP" },
-      { value: "%97,9", label: "kesinlik" },
-      { value: "%86,8", label: "duyarlılık" },
-    ],
-    detailedDescription:
-      "Kasım 2024 ile Ocak 2025 arasında Trakya Üniversitesinde bir proje olarak yazdım. Kumaşın fotoğrafı çekilir, sistem delikleri kutuyla işaretler ve her birine bir güven skoru verir. Veri setini Kaggle ve Roboflow kaynaklarından toplayıp elle etiketledim, sonra çevirme, döndürme ve kontrast değişimiyle çoğalttım. Tek sınıf var: delik. Modeli PyTorch'ta eğittim, ONNX üzerinden TensorFlow Lite'a aktardım ve FastAPI arkasında çalıştırdım. Kod, eğitim ayarları ve 16 sayfalık Türkçe proje raporu GitHub'da herkese açık. Geliştirme sırasında kullandığım barındırılan sunucu artık yok. Denemek isterseniz servisi kendi bilgisayarınızda çalıştırabilirsiniz.",
-    features: [
-      "Fotoğraftaki delikleri kutuyla işaretleme ve her tespit için güven skoru",
-      "Kaggle ve Roboflow görsellerinden elle etiketlenmiş tek sınıflı veri seti",
-      "Telefon fotoğrafındaki ışık farkını dengeleyen ön işleme",
-      "PyTorch'tan ONNX üzerinden TensorFlow Lite'a aktarılmış 43 MB'lık model",
-      "Güveni 0,50'nin altındaki tahminleri atan, üst üste binen kutuları OpenCV ile ayıklayan son işleme",
-      "Uç noktaları ve çıkarımı test edilen FastAPI servisi",
-      "Fotoğrafı servise gönderen Flutter uygulaması",
-    ],
-    challenges:
-      "Sonuçlar: mAP %95,1, kesinlik %97,9, duyarlılık %86,8. Geliştirilmesi gereken sayı duyarlılık. Diğer bir deyişle model temiz kumaşı neredeyse hiç işaretlemiyor ama gerçek deliklerin bir kısmını kaçırıyor. Telefonla çekilen fotoğrafta ışık düzensiz düştüğü için ön işleme parlaklık kanalında histogram eşitliyor. Model sunucu açılırken bir kez yüklendiği için yükleme gecikmesi sadece ilk isteğe düşüyor.",
-    links: [
-      { label: "GitHub", url: "https://github.com/mobilteknolojileri/fabric-defect-detection" },
-      {
-        label: "Proje raporu (PDF)",
-        url: "https://github.com/mobilteknolojileri/fabric-defect-detection/blob/main/docs/project-report-tr.pdf",
-      },
-    ],
-    screenshots: [
-      "/assets/projects/fabric-detection/screenshot-1.webp",
-      "/assets/projects/fabric-detection/screenshot-2.webp",
-      "/assets/projects/fabric-detection/screenshot-3.webp",
-      "/assets/projects/fabric-detection/screenshot-4.webp",
-      "/assets/projects/fabric-detection/screenshot-5.webp",
-    ],
-  },
-  {
     slug: "frozen-yogurt-website",
     title: "Frozen Yogurt Cafe: Web Sitesi",
     description:

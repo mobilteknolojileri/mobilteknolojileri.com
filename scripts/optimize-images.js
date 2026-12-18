@@ -5,7 +5,6 @@ import sharp from "sharp";
 
 const PWD = process.cwd();
 const DIRS = [
-  path.join(PWD, "public/assets/projects/fabric-detection"),
   path.join(PWD, "public/assets/projects/getyo-mobile"),
 ];
 
