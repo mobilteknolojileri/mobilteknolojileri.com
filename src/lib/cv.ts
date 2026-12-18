@@ -97,11 +97,6 @@ export const CV: CVData = {
       title: "30+ teslim edilmiş proje",
       detail: `Mobil, web, oyun ve otomasyon projeleri. Bionluk'ta ${TESTIMONIAL_COUNT} değerlendirme, hepsi beş yıldız; müşteri uygulamalarında 23K+ indirme.`,
     },
-    {
-      title: "Yayımlanmış bildiri",
-      detail:
-        "Willow Quantum Chip and Post-Quantum Security: 12. Uluslararası Avrupa Temel Bilimlerde İleri Araştırmalar Kongresi, Tiran, Mayıs 2025.",
-    },
   ],
   experience: [
     {

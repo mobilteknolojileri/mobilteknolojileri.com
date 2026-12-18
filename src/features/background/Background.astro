@@ -3,7 +3,7 @@ import Counter from "@/components/ui/Counter.astro";
 import LinkTile from "@/components/ui/LinkTile.astro";
 import SectionHeader from "@/components/ui/SectionHeader.astro";
 
-// md+: the cards are subgrids, so their rows line up across all three
+// md+: the cards are subgrids, so their rows line up across both
 const card =
   "card-interactive group flex flex-col overflow-hidden md:row-span-4 md:grid md:grid-rows-subgrid";
 const media =
@@ -17,13 +17,9 @@ const label = "text-xs font-semibold tracking-wider uppercase";
 
 <section id="about" class="section">
   <div class="section-container section-padding">
-    <SectionHeader
-      eyebrow="Geçmiş"
-      title="Nereden geliyorum"
-      lead="Okul, staj ve bilimsel yayın."
-    />
+    <SectionHeader eyebrow="Geçmiş" title="Nereden geliyorum" lead="Okul ve staj." />
 
-    <div class="mt-14 grid gap-6 md:grid-cols-3 md:gap-y-0">
+    <div class="mt-14 grid gap-6 md:grid-cols-2 md:gap-y-0">
       <article class={card} data-reveal>
         <div
           class:list={[
@@ -107,57 +103,6 @@ const label = "text-xs font-semibold tracking-wider uppercase";
               label="SecHard"
               detail="sechard.com"
               class="w-full"
-            />
-          </div>
-        </div>
-      </article>
-
-      <article class={card} data-reveal>
-        <div class:list={[media, "bg-white"]}>
-          <img
-            src="/assets/research/willow-quantum-cover.webp"
-            alt="Yayının sunum kapağı: Willow Kuantum Çipi ve Kuantum Sonrası Güvenliği"
-            width="720"
-            height="259"
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover transition-transform duration-700 ease-out group-lit:scale-105"
-          />
-          <span aria-hidden="true" class={bar}></span>
-        </div>
-        <div class="px-7 pt-6">
-          <p class:list={[label, "text-rose-700 dark:text-rose-300"]}>Bilimsel yayın</p>
-          <h3 class="text-heading mt-2 text-lg leading-snug font-bold" lang="en">
-            Willow Quantum Chip and Post-Quantum Security
-          </h3>
-        </div>
-        <p class="text-muted px-7 pt-1 text-sm">Mayıs 2025, Tiran</p>
-        <div class="flex flex-col px-7 pt-5 pb-7">
-          <p class="text-body text-[0.9375rem] leading-relaxed">
-            Sunulduğu kongre:{" "}
-            <a
-              href="https://www.iksadeurope.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link font-medium"
-            >
-              12. Uluslararası Avrupa Temel Bilimlerde İleri Araştırmalar Kongresi
-            </a>
-          </p>
-          <div class="mt-auto flex flex-wrap gap-2 pt-5">
-            <LinkTile
-              href="/assets/research/willow-quantum-fulltext.pdf"
-              label="Tam metin"
-              detail="12 sayfa"
-              size="sm"
-              class="min-w-[8.5rem] flex-1"
-            />
-            <LinkTile
-              href="/assets/research/willow-quantum-slides.pdf"
-              label="Sunum"
-              detail="16 slayt"
-              size="sm"
-              class="min-w-[8.5rem] flex-1"
             />
           </div>
         </div>
