@@ -5,6 +5,7 @@ export interface StudyVideo {
   id: string;
   title: string;
   minutes: number;
+  key?: string;
   optional?: boolean;
 }
 
@@ -91,19 +92,51 @@ export const DAYS: StudyDay[] = [
     figure:
       '<svg viewBox="0 0 190 130" aria-hidden="true"><line x1="8" y1="88" x2="176" y2="88" stroke="#c9ced6"/><line x1="62" y1="6" x2="62" y2="126" stroke="#c9ced6"/><path d="M22.0,128.0 L142.0,8.0" fill="none" stroke="#8a9099" stroke-dasharray="4 3"/><path d="M12.0,86.4 L13.0,86.3 L14.0,86.2 L15.0,86.1 L16.0,86.0 L17.0,85.9 L18.0,85.8 L19.0,85.7 L20.0,85.6 L21.0,85.4 L22.0,85.3 L23.0,85.2 L24.0,85.0 L25.0,84.9 L26.0,84.7 L27.0,84.5 L28.0,84.3 L29.0,84.2 L30.0,84.0 L31.0,83.8 L32.0,83.5 L33.0,83.3 L34.0,83.1 L35.0,82.8 L36.0,82.5 L37.0,82.3 L38.0,82.0 L39.0,81.7 L40.0,81.3 L41.0,81.0 L42.0,80.6 L43.0,80.3 L44.0,79.9 L45.0,79.5 L46.0,79.0 L47.0,78.6 L48.0,78.1 L49.0,77.6 L50.0,77.0 L51.0,76.5 L52.0,75.9 L53.0,75.2 L54.0,74.6 L55.0,73.9 L56.0,73.2 L57.0,72.4 L58.0,71.6 L59.0,70.8 L60.0,69.9 L61.0,69.0 L62.0,68.0 L63.0,67.0 L64.0,65.9 L65.0,64.8 L66.0,63.6 L67.0,62.3 L68.0,61.0 L69.0,59.6 L70.0,58.2 L71.0,56.6 L72.0,55.0 L73.0,53.3 L74.0,51.6 L75.0,49.7 L76.0,47.7 L77.0,45.7 L78.0,43.5 L79.0,41.2 L80.0,38.8 L81.0,36.3 L82.0,33.6 L83.0,30.8 L84.0,27.9 L85.0,24.8 L86.0,21.6 L87.0,18.2 L88.0,14.6 L89.0,10.9" fill="none" stroke="#257de0" stroke-width="2"/><path d="M64.8,127.3 L65.6,122.3 L66.4,118.3 L67.2,114.9 L68.0,112.1 L68.8,109.6 L69.6,107.4 L70.4,105.4 L71.2,103.5 L72.0,101.9 L72.8,100.3 L73.6,98.9 L74.4,97.6 L75.2,96.3 L76.0,95.1 L76.8,94.0 L77.6,93.0 L78.4,92.0 L79.2,91.0 L80.0,90.1 L80.8,89.2 L81.6,88.4 L82.4,87.6 L83.2,86.8 L84.0,86.1 L84.8,85.4 L85.6,84.7 L86.4,84.0 L87.2,83.4 L88.0,82.8 L88.8,82.1 L89.6,81.6 L90.4,81.0 L91.2,80.4 L92.0,79.9 L92.8,79.4 L93.6,78.9 L94.4,78.4 L95.2,77.9 L96.0,77.4 L96.8,76.9 L97.6,76.5 L98.4,76.0 L99.2,75.6 L100.0,75.2 L100.8,74.7 L101.6,74.3 L102.4,73.9 L103.2,73.5 L104.0,73.2 L104.8,72.8 L105.6,72.4 L106.4,72.0 L107.2,71.7 L108.0,71.3 L108.8,71.0 L109.6,70.7 L110.4,70.3 L111.2,70.0 L112.0,69.7 L112.8,69.4 L113.6,69.0 L114.4,68.7 L115.2,68.4 L116.0,68.1 L116.8,67.8 L117.6,67.6 L118.4,67.3 L119.2,67.0 L120.0,66.7 L120.8,66.4 L121.6,66.2 L122.4,65.9 L123.2,65.6 L124.0,65.4 L124.8,65.1 L125.6,64.9 L126.4,64.6 L127.2,64.4 L128.0,64.1 L128.8,63.9 L129.6,63.6 L130.4,63.4 L131.2,63.2 L132.0,62.9 L132.8,62.7 L133.6,62.5 L134.4,62.3 L135.2,62.1 L136.0,61.8 L136.8,61.6 L137.6,61.4 L138.4,61.2 L139.2,61.0 L140.0,60.8 L140.8,60.6 L141.6,60.4 L142.4,60.2 L143.2,60.0 L144.0,59.8 L144.8,59.6 L145.6,59.4 L146.4,59.2 L147.2,59.0 L148.0,58.8 L148.8,58.6 L149.6,58.5 L150.4,58.3 L151.2,58.1 L152.0,57.9 L152.8,57.7 L153.6,57.6 L154.4,57.4 L155.2,57.2 L156.0,57.0 L156.8,56.9 L157.6,56.7 L158.4,56.5 L159.2,56.4 L160.0,56.2 L160.8,56.1 L161.6,55.9 L162.4,55.7 L163.2,55.6 L164.0,55.4 L164.8,55.3 L165.6,55.1" fill="none" stroke="#191919" stroke-width="2"/><text x="71.0" y="20.0" fill="#257de0" font-size="11" text-anchor="start" font-weight="600">eˣ</text><text x="147.0" y="53.0" fill="#191919" font-size="11" text-anchor="middle" font-weight="600">ln x</text><text x="120.0" y="19.0" fill="#8a9099" font-size="9" text-anchor="start">y = x</text></svg>',
     videos: [
-      { id: "yw4rKwaMVxc", title: "Ters trigonometrik fonksiyon nedir?", minutes: 12 },
-      { id: "eHaJUax2W-M", title: "arctan x", minutes: 22 },
-      { id: "NpUia-UsR-k", title: "Üstel fonksiyon nedir?", minutes: 4 },
-      { id: "xEr8ypXhkDk", title: "Üstel fonksiyonların grafiği", minutes: 17 },
-      { id: "r-sSEj-vmAw", title: "Logaritma nedir?", minutes: 15 },
-      { id: "KgS2KStGamg", title: "Logaritmanın 4 temel kuralı", minutes: 17 },
-      { id: "FjwymJeE3x8", title: "Logaritmada taban değiştirme", minutes: 8 },
-      { id: "_A_JCCaKlps", title: "e tabanında logaritma (ln)", minutes: 9 },
-      { id: "1vSkTTScFbo", title: "Logaritmik fonksiyonların grafiği", minutes: 15 },
-      { id: "vK-acz3_X3Q", title: "Logaritmada toplama (çarpma kuralı)", minutes: 17 },
-      { id: "ZdNslR3W6M0", title: "Logaritmada çıkarma (bölme kuralı)", minutes: 10 },
-      { id: "MY2Tfj4N-wM", title: "Logaritmanın üs olması (kuvvet kuralı)", minutes: 13 },
-      { id: "bPChLAsnafk", title: "Taban ile üssün yer değiştirmesi", minutes: 8, optional: true },
+      {
+        id: "yw4rKwaMVxc",
+        title: "Ters trigonometrik fonksiyon nedir?",
+        minutes: 12,
+        key: "d2-v1",
+      },
+      { id: "eHaJUax2W-M", title: "arctan x", minutes: 22, key: "d2-v2" },
+      { id: "NpUia-UsR-k", title: "Üstel fonksiyon nedir?", minutes: 4, key: "d2-v3" },
+      { id: "xEr8ypXhkDk", title: "Üstel fonksiyonların grafiği", minutes: 17, key: "d2-v4" },
+      { id: "r-sSEj-vmAw", title: "Logaritma nedir?", minutes: 15, key: "d2-v5" },
+      { id: "KgS2KStGamg", title: "Logaritmanın 4 temel kuralı", minutes: 17, key: "d2-v6" },
+      { id: "_A_JCCaKlps", title: "e tabanında logaritma (ln)", minutes: 9, key: "d2-v8" },
+      {
+        id: "vK-acz3_X3Q",
+        title: "Logaritmada toplama (çarpma kuralı)",
+        minutes: 17,
+        key: "d2-v10",
+      },
+      {
+        id: "t8Emjx2PYIg",
+        title: "Logaritmada çarpma işleminin yapılışı",
+        minutes: 13,
+        key: "d2-v14",
+      },
+      {
+        id: "ZdNslR3W6M0",
+        title: "Logaritmada çıkarma (bölme kuralı)",
+        minutes: 10,
+        key: "d2-v11",
+      },
+      {
+        id: "MY2Tfj4N-wM",
+        title: "Logaritmanın üs olması (kuvvet kuralı)",
+        minutes: 13,
+        key: "d2-v12",
+      },
+      { id: "FjwymJeE3x8", title: "Logaritmada taban değiştirme", minutes: 8, key: "d2-v7" },
+      {
+        id: "bPChLAsnafk",
+        title: "Taban ile üssün yer değiştirmesi",
+        minutes: 8,
+        key: "d2-v13",
+        optional: true,
+      },
+      { id: "1vSkTTScFbo", title: "Logaritmik fonksiyonların grafiği", minutes: 15, key: "d2-v9" },
     ],
     tasks: [
       {

@@ -133,7 +133,7 @@ const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
                     >
                       <input
                         type="checkbox"
-                        data-check={`d${day.no}-v${index + 1}`}
+                        data-check={video.key ?? `d${day.no}-v${index + 1}`}
                         data-optional={video.optional ? "" : undefined}
                         aria-label={`İzledim: ${video.title.replace(/<[^>]+>/g, "")}`}
                         class="size-4 shrink-0 accent-blue-600"
