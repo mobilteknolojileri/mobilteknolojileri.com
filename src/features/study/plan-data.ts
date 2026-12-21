@@ -141,10 +141,10 @@ export const DAYS: StudyDay[] = [
     tasks: [
       {
         id: "d2-t1",
-        html: "arcsin(1/2), arctan 1 ve arctan √3 kaçtır? x → ∞ iken arctan x neye yaklaşır?",
-        exams: ["2010-2011 finali, 6. soru", "2012-2013 bütünlemesi, 2. soru"],
+        html: "arcsin(1/2), arctan 1 ve arctan √3 kaçtır?",
+        exams: ["2012-2013 bütünlemesi, 2. soru"],
         note: "s.37-39",
-        answer: "π/6, π/4, π/3 ve π/2",
+        answer: "π/6, π/4, π/3",
       },
       {
         id: "d2-t2",
@@ -436,6 +436,14 @@ export const DAYS: StudyDay[] = [
         note: "s.146",
         answer:
           "Limit 1. ∞⁰ belirsizliği: ln y = ln(ln x) / x, L'Hôpital ile (1/(x ln x)) / 1 → 0, limit e⁰ = 1.",
+      },
+      {
+        id: "d5-t10",
+        html: "x → ∞ iken arctan x neye yaklaşır?",
+        exams: ["2010-2011 finali, 6. soru"],
+        note: "s.37-39",
+        answer:
+          "π/2. tan θ, θ açısı π/2’ye soldan yaklaşırken sınırsız büyür. Bu yüzden arctan x de π/2’ye soldan yaklaşır.",
       },
     ],
     flag: "Notunda s.130: “Sınavda çıkabilir.” (√7'nin yaklaşık değeri)",
