@@ -100,6 +100,10 @@ export const DAYS: StudyDay[] = [
       { id: "FjwymJeE3x8", title: "Logaritmada taban değiştirme", minutes: 8 },
       { id: "_A_JCCaKlps", title: "e tabanında logaritma (ln)", minutes: 9 },
       { id: "1vSkTTScFbo", title: "Logaritmik fonksiyonların grafiği", minutes: 15 },
+      { id: "vK-acz3_X3Q", title: "Logaritmada toplama (çarpma kuralı)", minutes: 17 },
+      { id: "ZdNslR3W6M0", title: "Logaritmada çıkarma (bölme kuralı)", minutes: 10 },
+      { id: "MY2Tfj4N-wM", title: "Logaritmanın üs olması (kuvvet kuralı)", minutes: 13 },
+      { id: "bPChLAsnafk", title: "Taban ile üssün yer değiştirmesi", minutes: 8, optional: true },
     ],
     tasks: [
       {
