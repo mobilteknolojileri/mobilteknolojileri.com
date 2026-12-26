@@ -26,26 +26,9 @@ const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
   <section class="section-container section-padding max-w-4xl pt-28 pb-20 sm:pt-36" data-study>
     <div class="card mb-4 p-4">
       <h1 class="text-heading font-bold">Genel Matematik I · 25–28 Aralık</h1>
-      <a
-        class="text-blue-600 underline dark:text-blue-300"
-        href="/calisma/genel-matematik-final.pdf"
-        target="_blank"
-        rel="noopener"
-      >
-        Final Hazırlık Defteri · PDF · 116 sayfa ↗
-      </a>
-      <p class="text-muted text-sm">Sorular s. 1–69 · Çözümler s. 70–116</p>
-      <a
-        class="mt-2 block text-blue-600 underline dark:text-blue-300"
-        href="/calisma/genel-matematik-cozumler.pdf"
-        target="_blank"
-        rel="noopener"
-      >
-        Final ve Bütünleme Çözümleri · PDF · 28 sayfa ↗
-      </a>
-      <p class="text-muted text-sm">
-        Önce defterde çöz. Sonra mavi çözümle karşılaştır. İlerleme yalnızca ana alıştırmaları
-        sayar.
+      <p class="text-muted mt-2 text-sm">
+        Önce tabletindeki defterde çöz, sonra cevaplarla karşılaştır. İlerleme yalnızca ana
+        alıştırmaları sayar.
       </p>
     </div>
     <div class="card p-4">
@@ -111,26 +94,27 @@ const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
         </summary>
 
         <div class="border-t border-gray-100 p-4 sm:p-5 dark:border-dark-700">
-          <div class="flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div class="space-y-2 text-sm">
-              {day.flag && (
-                <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-1.5 text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
-                  {day.flag}
-                </p>
-              )}
-              {day.info && (
-                <p class="rounded-lg border-l-4 border-blue-500 bg-blue-50 px-3 py-1.5 text-blue-900 dark:bg-blue-400/10 dark:text-blue-200">
-                  {day.info}
-                </p>
-              )}
-              <p class="text-muted">{day.notes}</p>
+          {(day.notes || day.flag || day.info) && (
+            <div class="flex flex-col-reverse gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div class="space-y-2 text-sm">
+                {day.flag && (
+                  <p class="rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-1.5 text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">
+                    {day.flag}
+                  </p>
+                )}
+                {day.info && (
+                  <p class="rounded-lg border-l-4 border-blue-500 bg-blue-50 px-3 py-1.5 text-blue-900 dark:bg-blue-400/10 dark:text-blue-200">
+                    {day.info}
+                  </p>
+                )}
+                <p class="text-muted">{day.notes}</p>
+              </div>
+              <div
+                class="w-44 shrink-0 self-center rounded-xl bg-white p-1.5 ring-1 ring-gray-200 sm:self-start dark:bg-white/95 dark:ring-0"
+                set:html={day.figure}
+              />
             </div>
-            <div
-              class="w-44 shrink-0 self-center rounded-xl bg-white p-1.5 ring-1 ring-gray-200 sm:self-start dark:bg-white/95 dark:ring-0"
-              set:html={day.figure}
-            />
-          </div>
-
+          )}
           <div
             class:list={["mt-5 grid gap-6", day.videos.length > 0 && "md:grid-cols-[1fr_1.25fr]"]}
           >
@@ -196,25 +180,8 @@ const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
                         class="text-body block cursor-pointer leading-relaxed"
                         set:html={task.html}
                       />
-                      {task.pages && (
-                        <a
-                          class="mt-1 block text-sm font-semibold text-blue-600 underline dark:text-blue-300"
-                          href={`/calisma/genel-matematik-final.pdf#page=${task.pages.split("–")[0]}`}
-                          target="_blank"
-                          rel="noopener"
-                        >
-                          Defter s. {task.pages} ↗
-                        </a>
-                      )}
-                      {task.solutionPage && (
-                        <a
-                          class="mt-1 block text-sm font-semibold text-teal-700 underline dark:text-teal-300"
-                          href={`/calisma/genel-matematik-cozumler.pdf#page=${task.solutionPage}`}
-                          target="_blank"
-                          rel="noopener"
-                        >
-                          Çıkmış çözümleri s. {task.solutionPage} ↗
-                        </a>
+                      {task.questions && (
+                        <p class="text-muted mt-1 text-xs font-normal">{task.questions}</p>
                       )}
                       {(task.note || task.exams.length > 0 || task.optional) && (
                         <div class="mt-1 flex flex-wrap gap-1.5">
