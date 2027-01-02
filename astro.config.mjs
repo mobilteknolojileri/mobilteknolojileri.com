@@ -5,8 +5,8 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-// Built, but kept out of the sitemap (the CV for now, the study page for good)
-const UNLISTED_PATHS = new Set(["/cv", "/calisma/plan"]);
+// Built, but kept out of the sitemap (the CV for now, the study pages for good)
+const UNLISTED_PATHS = new Set(["/cv", "/calisma/plan", "/calisma/olasilik"]);
 
 // Sitemap lastmod only where the content carries a real date (updated, else date);
 // a list page takes its newest entry's date

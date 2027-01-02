@@ -1,0 +1,263 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { days, type Video } from "@/features/study/olasilik-plan";
+
+// The owner's personal study plan. Unlisted on purpose: no navigation link, noindex,
+// left out of the sitemap (astro.config.mjs) and of IndexNow (scripts/indexnow.mjs).
+// Ticks live in localStorage, so each device keeps its own progress.
+
+const formatMinutes = (minutes: number) =>
+  minutes >= 60 ? `${Math.floor(minutes / 60)} sa ${minutes % 60} dk` : `${minutes} dk`;
+const total = (videos: Video[]) => videos.reduce((sum, video) => sum + video.minutes, 0);
+const watchUrl = (video: Video) =>
+  `https://youtu.be/${video.id}${video.start ? `?t=${video.start}` : ""}`;
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+const duration = (video: Video) => {
+  if (video.end) return `${clock(video.start ?? 0)}–${clock(video.end)}, ${video.minutes} dk`;
+  if (video.start) return `${clock(video.start)}’den, ${video.minutes} dk`;
+  return `${video.minutes} dk`;
+};
+// Two parts of the same video are separate rows, so the start keeps their ticks apart
+const checkId = (video: Video) => `v-${video.id}${video.start ? `-${video.start}` : ""}`;
+const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
+
+const plan = days.map((day) => {
+  // The required part comes first, everything optional sits below the divider
+  const sections = [false, true]
+    .map((optional) => ({
+      optional,
+      videos: day.videos.filter((video) => Boolean(video.optional) === optional),
+      taskGroups: [
+        { heading: "Çöz", tasks: day.solve },
+        { heading: "Boş kâğıda ispatla", tasks: day.proofs },
+      ]
+        .map(({ heading, tasks }) => ({
+          heading,
+          tasks: tasks.filter((task) => Boolean(task.optional) === optional),
+        }))
+        .filter((group) => group.tasks.length > 0),
+    }))
+    .filter((section) => section.videos.length + section.taskGroups.length > 0);
+  return {
+    ...day,
+    sections,
+    count:
+      day.videos.filter((video) => !video.optional).length +
+      [...day.solve, ...day.proofs].filter((task) => !task.optional).length,
+  };
+});
+---
+
+<BaseLayout
+  title="Çalışma planı"
+  description="Kişisel çalışma planı."
+  robots={{ index: false, follow: false }}
+>
+  <section class="section-container section-padding max-w-4xl pt-28 pb-20 sm:pt-36" data-study>
+    <div class="card p-4">
+      <div class="flex items-center justify-between gap-3">
+        <h1 class="text-heading text-lg font-bold">Olasılık I</h1>
+        <span data-progress-label class="text-heading text-sm font-semibold tabular-nums">
+          0
+        </span>
+      </div>
+      <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-100 dark:bg-dark-700">
+        <div
+          data-progress-bar
+          class="h-full w-0 rounded-full bg-linear-to-r from-blue-600 to-sky-400 transition-[width] duration-500"
+        ></div>
+      </div>
+    </div>
+
+    <nav aria-label="Günler" class="mt-6 flex gap-2 overflow-x-auto pb-2">
+      {plan.map((day, index) => (
+        <a
+          href={`#gun-${index + 1}`}
+          data-day-chip={day.date}
+          class="shrink-0 rounded-xl border border-gray-200 bg-white px-3 py-2 text-center transition hover:border-blue-400 data-today:border-blue-600 data-today:bg-blue-600 data-today:text-white dark:border-dark-700 dark:bg-dark-800 dark:hover:border-blue-400 dark:data-today:border-blue-500 dark:data-today:bg-blue-600"
+        >
+          <span class="block text-sm font-bold">{index + 1}</span>
+          <span class="block text-xs opacity-75">{shortDate(day.label)}</span>
+        </a>
+      ))}
+    </nav>
+
+    {plan.map((day, index) => (
+      <details
+        id={`gun-${index + 1}`}
+        data-day={day.date}
+        class="card group mt-4 scroll-mt-28 overflow-hidden"
+      >
+        <summary class="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br from-blue-600 to-sky-500 text-lg font-bold text-white">
+            {index + 1}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-xs font-semibold text-blue-600 dark:text-blue-400">
+              {day.label}
+            </span>
+            <span class="text-heading block leading-snug font-semibold">{day.title}</span>
+          </span>
+          <span class="text-muted shrink-0 text-sm tabular-nums" data-day-count>
+            0/{day.count}
+          </span>
+        </summary>
+
+        <div class="border-t border-gray-100 p-4 sm:p-5 dark:border-dark-700">
+          {day.note && (
+            <p class="mb-5 rounded-lg border-l-4 border-blue-500 bg-blue-50 px-3 py-1.5 text-sm text-blue-900 dark:bg-blue-400/10 dark:text-blue-200">
+              {day.note}
+            </p>
+          )}
+          {day.sections.map((section) => (
+            <>
+              {section.optional && (
+                <div class="my-6 flex items-center gap-3">
+                  <span class="h-px flex-1 bg-gray-300 dark:bg-dark-600" />
+                  <span class="text-muted text-xs font-semibold">Vakit kalırsa</span>
+                  <span class="h-px flex-1 bg-gray-300 dark:bg-dark-600" />
+                </div>
+              )}
+              <div class:list={["grid gap-6", section.videos.length > 0 && "md:grid-cols-2"]}>
+                {section.videos.length > 0 && (
+                  <div>
+                    <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                      {section.optional ? "Ek videolar" : "İzle"}
+                      <span class="font-normal normal-case">
+                        {" "}
+                        · {formatMinutes(total(section.videos))}
+                      </span>
+                    </h2>
+                    <ul class="space-y-0.5">
+                      {section.videos.map((video) => (
+                        <li class="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 hover:bg-blue-50/60 dark:hover:bg-blue-400/5">
+                          <input
+                            type="checkbox"
+                            data-check={checkId(video)}
+                            data-optional={section.optional ? "" : undefined}
+                            aria-label={`İzledim: ${video.title}`}
+                            class="size-4 shrink-0 accent-blue-600"
+                          />
+                          <a
+                            href={watchUrl(video)}
+                            target="_blank"
+                            rel="noopener"
+                            class="min-w-0 flex-1 text-sm text-blue-700 hover:underline dark:text-blue-300"
+                          >
+                            {video.title}
+                          </a>
+                          <span class="text-muted shrink-0 text-xs tabular-nums">
+                            {duration(video)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div class="space-y-5">
+                  {section.taskGroups.map((group) => (
+                    <div>
+                      <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                        {group.heading}
+                      </h2>
+                      <ul class="space-y-2.5">
+                        {group.tasks.map((task) => (
+                          <li class="flex items-start gap-2.5 text-sm">
+                            <input
+                              id={task.id}
+                              type="checkbox"
+                              data-check={task.id}
+                              data-optional={section.optional ? "" : undefined}
+                              class="mt-0.5 size-4 shrink-0 accent-blue-600"
+                            />
+                            <div class="min-w-0 flex-1">
+                              <label for={task.id} class="text-body block cursor-pointer">
+                                {task.text}
+                                {task.detail && (
+                                  <span class="text-muted block text-xs">{task.detail}</span>
+                                )}
+                              </label>
+                              {task.answer && (
+                                <details class="mt-1">
+                                  <summary class="cursor-pointer text-xs font-semibold text-blue-700 dark:text-blue-300">
+                                    Cevap
+                                  </summary>
+                                  <p class="text-muted mt-1">{task.answer}</p>
+                                </details>
+                              )}
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          ))}
+        </div>
+      </details>
+    ))}
+  </section>
+</BaseLayout>
+
+<script>
+  const KEY = "calisma-olasilik";
+
+  let saved: Record<string, boolean> = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, boolean>;
+  } catch {
+    saved = {};
+  }
+
+  const boxes = [...document.querySelectorAll<HTMLInputElement>("[data-check]")];
+  // Optional items stay tickable but do not count towards progress.
+  const counted = boxes.filter((box) => !box.hasAttribute("data-optional"));
+  const bar = document.querySelector<HTMLElement>("[data-progress-bar]");
+  const label = document.querySelector<HTMLElement>("[data-progress-label]");
+
+  function update() {
+    const done = counted.filter((box) => box.checked).length;
+    if (bar) bar.style.width = `${(100 * done) / counted.length}%`;
+    if (label) label.textContent = `${done} / ${counted.length}`;
+    for (const day of document.querySelectorAll<HTMLElement>("[data-day]")) {
+      const inside = [
+        ...day.querySelectorAll<HTMLInputElement>("[data-check]:not([data-optional])"),
+      ];
+      const count = day.querySelector<HTMLElement>("[data-day-count]");
+      if (count)
+        count.textContent = `${inside.filter((box) => box.checked).length}/${inside.length}`;
+    }
+  }
+
+  for (const box of boxes) {
+    box.checked = Boolean(saved[box.dataset.check ?? ""]);
+    box.addEventListener("change", () => {
+      saved[box.dataset.check ?? ""] = box.checked;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch {
+        // Private mode: ticks last for this visit only
+      }
+      update();
+    });
+  }
+  update();
+
+  const today = new Date();
+  const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const openCard = document.querySelector<HTMLDetailsElement>(`[data-day="${iso}"]`);
+  if (openCard) openCard.open = true;
+  document.querySelector(`[data-day-chip="${iso}"]`)?.setAttribute("data-today", "");
+
+  // A chip jump opens the card it points to
+  for (const chip of document.querySelectorAll<HTMLAnchorElement>("[data-day-chip]")) {
+    chip.addEventListener("click", () => {
+      const card = document.querySelector<HTMLDetailsElement>(chip.hash);
+      if (card) card.open = true;
+    });
+  }
+</script>

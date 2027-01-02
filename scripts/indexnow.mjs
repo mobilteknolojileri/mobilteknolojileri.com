@@ -13,7 +13,7 @@ const files = execFileSync("git", ["diff", "--name-only", `${base}..${to}`], { e
   .filter(Boolean);
 
 // Unlisted pages (UNLISTED_PATHS in astro.config.mjs) are never announced
-const UNLISTED = new Set(["/calisma/plan"]);
+const UNLISTED = new Set(["/calisma/plan", "/calisma/olasilik"]);
 
 const paths = new Set();
 for (const file of files) {
