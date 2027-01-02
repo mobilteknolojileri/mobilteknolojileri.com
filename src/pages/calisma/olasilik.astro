@@ -8,45 +8,29 @@ import { days, type Video } from "@/features/study/olasilik-plan";
 
 const formatMinutes = (minutes: number) =>
   minutes >= 60 ? `${Math.floor(minutes / 60)} sa ${minutes % 60} dk` : `${minutes} dk`;
-const total = (videos: Video[]) => videos.reduce((sum, video) => sum + video.minutes, 0);
+const totalMinutes = (videos: Video[]) => videos.reduce((sum, video) => sum + video.minutes, 0);
 const watchUrl = (video: Video) =>
-  `https://youtu.be/${video.id}${video.start ? `?t=${video.start}` : ""}`;
+  `https://youtu.be/${video.video}${video.start ? `?t=${video.start}` : ""}`;
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 const duration = (video: Video) => {
-  if (video.end) return `${clock(video.start ?? 0)}–${clock(video.end)}, ${video.minutes} dk`;
+  if (video.end) return `${clock(video.start ?? 0)}-${clock(video.end)}, ${video.minutes} dk`;
   if (video.start) return `${clock(video.start)}’den, ${video.minutes} dk`;
   return `${video.minutes} dk`;
 };
 // Two parts of the same video are separate rows, so the start keeps their ticks apart
-const checkId = (video: Video) => `v-${video.id}${video.start ? `-${video.start}` : ""}`;
+const checkId = (video: Video) => `v-${video.video}${video.start ? `-${video.start}` : ""}`;
 const shortDate = (label: string) => label.split(" ").slice(0, 2).join(" ");
 
-const plan = days.map((day) => {
+const plan = days.map((day) => ({
+  ...day,
   // The required part comes first, everything optional sits below the divider
-  const sections = [false, true]
-    .map((optional) => ({
-      optional,
-      videos: day.videos.filter((video) => Boolean(video.optional) === optional),
-      taskGroups: [
-        { heading: "Çöz", tasks: day.solve },
-        { heading: "Boş kâğıda ispatla", tasks: day.proofs },
-      ]
-        .map(({ heading, tasks }) => ({
-          heading,
-          tasks: tasks.filter((task) => Boolean(task.optional) === optional),
-        }))
-        .filter((group) => group.tasks.length > 0),
-    }))
-    .filter((section) => section.videos.length + section.taskGroups.length > 0);
-  return {
-    ...day,
-    sections,
-    count:
-      day.videos.filter((video) => !video.optional).length +
-      [...day.solve, ...day.proofs].filter((task) => !task.optional).length,
-  };
-});
+  sections: [
+    { optional: false, rows: day.rows },
+    ...(day.extra ? [{ optional: true, rows: [day.extra] }] : []),
+  ].map((section) => ({ ...section, videos: section.rows.flatMap((row) => row.videos) })),
+  count: day.rows.reduce((sum, row) => sum + row.videos.length + row.tasks.length, 0),
+}));
 ---
 
 <BaseLayout
@@ -119,64 +103,84 @@ const plan = days.map((day) => {
                   <span class="h-px flex-1 bg-gray-300 dark:bg-dark-600" />
                 </div>
               )}
-              <div class:list={["grid gap-6", section.videos.length > 0 && "md:grid-cols-2"]}>
-                {section.videos.length > 0 && (
-                  <div>
-                    <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
-                      {section.optional ? "Ek videolar" : "İzle"}
-                      <span class="font-normal normal-case">
-                        {" "}
-                        · {formatMinutes(total(section.videos))}
-                      </span>
-                    </h2>
-                    <ul class="space-y-0.5">
-                      {section.videos.map((video) => (
-                        <li class="flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 hover:bg-blue-50/60 dark:hover:bg-blue-400/5">
-                          <input
-                            type="checkbox"
-                            data-check={checkId(video)}
-                            data-optional={section.optional ? "" : undefined}
-                            aria-label={`İzledim: ${video.title}`}
-                            class="size-4 shrink-0 accent-blue-600"
-                          />
-                          <a
-                            href={watchUrl(video)}
-                            target="_blank"
-                            rel="noopener"
-                            class="min-w-0 flex-1 text-sm text-blue-700 hover:underline dark:text-blue-300"
-                          >
-                            {video.title}
-                          </a>
-                          <span class="text-muted shrink-0 text-xs tabular-nums">
-                            {duration(video)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div class="space-y-5">
-                  {section.taskGroups.map((group) => (
-                    <div>
-                      <h2 class="text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
-                        {group.heading}
-                      </h2>
-                      <ul class="space-y-2.5">
-                        {group.tasks.map((task) => (
-                          <li class="flex items-start gap-2.5 text-sm">
+              {section.videos.length > 0 && (
+                <div class="text-muted mb-2 grid px-4 text-xs font-semibold sm:grid-cols-2 sm:gap-8">
+                  <span>
+                    {section.optional ? "Ek videolar" : "Önce video"},{" "}
+                    {formatMinutes(totalMinutes(section.videos))}
+                  </span>
+                  <span class="hidden sm:block">
+                    {section.optional ? "Kalan sorular" : "Sonra soru"}
+                  </span>
+                </div>
+              )}
+              <ol class="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 dark:divide-dark-600 dark:border-dark-600">
+                {section.rows.map((row) => (
+                  <li class:list={["grid", section.videos.length > 0 && "sm:grid-cols-2"]}>
+                    {row.videos.length > 0 ? (
+                      <ul class="flex flex-col justify-center gap-4 bg-blue-50/60 p-4 dark:bg-blue-400/5">
+                        {row.videos.map((video) => (
+                          <li class="flex items-start gap-3">
+                            <input
+                              type="checkbox"
+                              data-check={checkId(video)}
+                              data-optional={section.optional ? "" : undefined}
+                              aria-label={`İzledim: ${video.title}`}
+                              class="size-5 shrink-0 accent-blue-600"
+                            />
+                            <a
+                              href={watchUrl(video)}
+                              target="_blank"
+                              rel="noopener"
+                              class="group/video flex min-w-0 flex-1 items-start gap-2 text-sm"
+                            >
+                              <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                class="size-5 shrink-0 fill-blue-600 dark:fill-blue-400"
+                              >
+                                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 14.5v-9l7 4.5-7 4.5Z" />
+                              </svg>
+                              <span>
+                                <span class="block text-blue-700 group-hover/video:underline dark:text-blue-300">
+                                  {video.title}
+                                </span>
+                                <span class="text-muted block text-xs tabular-nums">
+                                  {duration(video)}
+                                </span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      section.videos.length > 0 && (
+                        <p class="text-muted hidden items-center justify-end bg-blue-50/60 p-4 text-xs sm:flex dark:bg-blue-400/5">
+                          Direkt soru
+                        </p>
+                      )
+                    )}
+                    {row.tasks.length > 0 && (
+                      <ul class="flex flex-col justify-center gap-4 p-4">
+                        {row.tasks.map((task) => (
+                          <li class="flex items-start gap-3">
                             <input
                               id={task.id}
                               type="checkbox"
                               data-check={task.id}
                               data-optional={section.optional ? "" : undefined}
-                              class="mt-0.5 size-4 shrink-0 accent-blue-600"
+                              class="size-5 shrink-0 accent-blue-600"
                             />
-                            <div class="min-w-0 flex-1">
-                              <label for={task.id} class="text-body block cursor-pointer">
+                            <div class="min-w-0 flex-1 text-sm">
+                              <label
+                                for={task.id}
+                                class="text-heading block cursor-pointer font-semibold"
+                              >
                                 {task.text}
                                 {task.detail && (
-                                  <span class="text-muted block text-xs">{task.detail}</span>
+                                  <span class="text-muted block text-xs font-normal">
+                                    {task.detail}
+                                  </span>
                                 )}
                               </label>
                               {task.answer && (
@@ -191,10 +195,10 @@ const plan = days.map((day) => {
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
             </>
           ))}
         </div>
